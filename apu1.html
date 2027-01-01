@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Where does a keystroke go? | Manjunath Srinivasa</title>
+<title>Emulating the Apple-1 in C | Manjunath Srinivasa</title>
 <meta name="description" content="Following a keystroke from a modern keyboard into an emulated 6502 system.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=studies-1">
+<link rel="stylesheet" href="style.css?v=studies-2">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
 
-<script defer src="site.js?v=studies-1"></script>
+<script defer src="site.js?v=studies-2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,20 +19,20 @@
 <button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button>
 </div></header>
 <main class="wrap study" id="main">
-<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 04 / 05</span></div>
+<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 04 / 06</span></div>
 <section class="opening"><div><div class="label">Personal project · C</div>
-<h1>Where does a keystroke go?</h1>
-<h2>Synopsis</h2><p>I’d used computers for years without being able to explain the whole trip from a key press to a character on screen. I wrote APU1, a simplified Apple-1 emulator, to follow that trip in C.</p></div>
+<h1>Emulating the Apple-1 in C</h1>
+<h2>Synopsis</h2><p>I built APU1 around a 6502 processor core, a memory bus and keyboard and display interfaces. The interesting part was getting a software model of a device to behave like hardware when the processor reads or writes an address.</p></div>
 <figure><div class="art apu1"><div class="trace"><label for="letter">Choose a lowercase key</label>
 <select id="letter"><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option><option>k</option><option>l</option><option>m</option><option>n</option><option>o</option><option>p</option><option>q</option><option>r</option><option>s</option><option>t</option><option>u</option><option>v</option><option>w</option><option>x</option><option>y</option><option>z</option></select>
 <output id="registers" for="letter">a  0x61 → A  0x41 → KBD  0xC1</output>
 <small>KBDCR &nbsp; 0xA7 → 0x27 on read</small></div></div><figcaption>This interactive example traces a letter through APU1’s keyboard logic without running the full emulator.</figcaption></figure>
 </section>
-<div class="essay"><section class="part"><h2>Purpose</h2><div><p>I wanted to get comfortable with C again and understand how machine instructions interact with hardware. A small computer gave me a chance to follow events across the keyboard, processor, memory and display.</p></div></section>
-<section class="part"><h2>Methods</h2><div><p>I separated the processor from the code that routes memory accesses. The keyboard handler receives SDL events and writes a character and a status byte. A processor read of the keyboard register changes that status. A separate display routine checks for output.</p></div></section>
-<section class="part"><h2>Results</h2><div><p>The project brings the CPU, memory bus, keyboard and display together in one C program. The keyboard trace above follows the implemented logic for letters. APU1 is still a work in progress, with symbol handling and tape support among the open items.</p></div></section>
-<section class="part"><h2>Discussion</h2><div><p>Typing a lowercase a is a good test. Its code starts at 0x61. My handler converts it to uppercase A, or 0x41, then sets the high bit, giving 0xC1. Reading the keyboard also changes its control byte from 0xA7 to 0x27. A plain array lookup would miss that side effect.</p></div></section>
-<section class="part"><h2>Conclusions</h2><div><p>The most useful lesson was that reading a device can change what happens on the next read. That detail made the difference between understanding a memory map and understanding the machine.</p><div class="links"><a href="https://github.com/manjevas/apu1">APU1 source ↗</a><a href="https://github.com/manjevas/six502">six502 source ↗</a></div></div></section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>I wanted to understand the boundary between processor emulation and machine emulation. Running a sequence of instructions is only part of the job. A program polling a keyboard also depends on when the device signals that a character is ready.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I separated instruction execution from address decoding. The CPU runs in its own thread. The bus routes memory accesses to storage or to the appropriate device handler, while SDL handles host input and display events.</p><p>For a lowercase letter, the keyboard handler normalizes the character to uppercase and sets bit 7. It writes the encoded byte to KBD and sets the keyboard control register, KBDCR, to 0xA7. A read of KBD clears the ready bit, leaving KBDCR at 0x27.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>I integrated the processor, bus, keyboard and display in a single C program. The trace above reproduces the letter conversion from the source. The emulator remains a work in progress, including support for additional symbols and tape input.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Choose the letter a. Its ASCII value is 0x61. Subtracting 0x20 gives 0x41, and setting the high bit yields 0xC1. Now consider the next poll. If the bus returned the right byte but left the ready bit set, software could process the same keystroke again. A test that checked only the returned byte would miss the bug.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>For memory-mapped devices I check two outputs of a read operation. What did the processor receive, and what state did it leave behind for the next instruction?</p><div class="links"><a href="https://github.com/manjevas/apu1">APU1 source ↗</a><a href="https://github.com/manjevas/six502">six502 source ↗</a></div></div></section>
 </div>
 <div class="study-nav"><a href="./#work">← All projects</a><a class="forward" href="ai-reliability.html">Next · AI for reliability →</a></div>
 </main>

@@ -48,7 +48,7 @@ figcaption{text-align:center;font:13px/1.25 "Segoe UI",Arial,sans-serif;text-tra
 h2{font-size:clamp(35px,3.65vw,54px)}
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:42px 22px}
 .cards .project{grid-column:span 2;display:flex;flex-direction:column}
-.cards .project:nth-child(n+4){grid-column:span 3}
+
 .art{display:grid;place-items:center;width:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--bg) -45%,var(--paper) 90%);height:clamp(175px,17vw,252px);border-radius:5px}
 .art svg{height:100%;width:100%;min-height:0;transition:transform .35s}
 .project:hover .art svg{transform:scale(1.04)}
@@ -157,3 +157,11 @@ header,footer,.study-nav,.control,.skip{display:none}
 .calc{margin:6pt 0 0;padding:5pt 10pt}.study figure{margin:0}.study figcaption,.calc small{font-size:8pt}
 .study .apu1{color:black;background:white;font-size:9pt}.trace output,.trace small{color:black}
 }
+
+.part p+p{margin-top:1em}
+#recognition p{margin-top:10px;color:var(--muted)}
+.awards{display:flex;gap:clamp(16px,3vw,42px)}
+.awards img{display:block;height:clamp(185px,23vw,276px);width:auto;border-radius:5px}
+.awards figcaption{margin-top:12px;color:var(--blue);font-weight:600;font-size:15px}
+.awards span{display:block;color:var(--ink)}
+@media(max-width:760px){.awards img{height:clamp(166px,61vw,280px)}}

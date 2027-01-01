@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Building a test rig that pushes and pulls | Manjunath Srinivasa</title>
+<title>Bringing static load testing in-house | Manjunath Srinivasa</title>
 <meta name="description" content="Designing a bench that could load a component in either direction.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=studies-1">
+<link rel="stylesheet" href="style.css?v=studies-2">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
 
-<script defer src="site.js?v=studies-1"></script>
+<script defer src="site.js?v=studies-2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,20 +19,20 @@
 <button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button>
 </div></header>
 <main class="wrap study" id="main">
-<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 01 / 05</span></div>
+<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 01 / 06</span></div>
 <section class="opening"><div><div class="label">Applied mechanics</div>
-<h1>Building a test rig that pushes and pulls</h1>
-<h2>Synopsis</h2><p>I designed and commissioned a bench for static push and pull tests. Getting a force onto the part was only half the job. I also had to account for how that force traveled back through the fixture.</p></div>
+<h1>Bringing static load testing in-house</h1>
+<h2>Synopsis</h2><p>I led the design, assembly and commissioning of a push/pull rig for testing lifting brackets. My responsibility extended from the load path through the fixture to the procedure another engineer would use to run the test.</p></div>
 <figure><div class="art test-rig"><img src="photos/engine.jpg" alt="Manjunath beside a red engine on display" loading="eager"></div><figcaption>At an engine exhibit in 2017, early in my applied mechanics career.</figcaption></figure>
 </section>
-<div class="essay"><section class="part"><h2>Purpose</h2><div><p>The team needed a way to run component tests in-house. I wanted a setup that made it clear what was carrying the load, so we could interpret the behavior of the part with confidence.</p></div></section>
-<section class="part"><h2>Methods</h2><div><p>I started with the required loading direction and worked back from the attachment point to the support. I translated that arrangement into a fixture design and worked with the people building the rig to take it from drawings to a working bench.</p></div></section>
-<section class="part"><h2>Results</h2><div><p>I commissioned the rig for both loading directions. The team gained an in-house way to perform static tests, reducing the need to send that work elsewhere.</p></div></section>
-<section class="part"><h2>Discussion</h2><div><p>One easy mistake is to focus on the magnitude of the force and miss its line of action. Move the line slightly off the intended axis and the fixture can introduce a bending moment. A sensor can report exactly the force you asked for while the part sees a different loading condition.</p><aside class="calc"><div class="label">Illustration · 100 N axial force</div>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>External testing put a delay between a design change and the next set of measurements. Bringing the test into our lab meant we could turn around a revised part faster, provided we could reproduce the loading condition consistently.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I worked backward from the required force direction at the bracket to the points where the frame would react the load. Reversing the actuator changes which contact surfaces carry the reaction. That makes the interfaces between part, fixture and frame as important as the actuator capacity.</p><p>I coordinated fabrication and assembly, ran tests on the completed bench and documented the setup. I wrote operating instructions and a daily safety checklist, then trained the engineers taking over the equipment.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>We moved the work into our own lab, reducing both cost per test and turnaround time. Another engineering group requested the design for its own lab. The operating procedure let the team continue testing after I handed off the rig.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Consider a load applied parallel to the intended axis but a small distance away from it. The load cell can still report the target force while the bracket sees an additional moment. Change the offset below to see how sensitive that moment is to fixture alignment.</p><aside class="calc"><div class="label">Illustration · 100 N axial force</div>
 <div class="control"><label for="offset">Offset</label><input type="range" id="offset" min="0" max="20" value="5"><output for="offset" id="mm">5 mm</output></div>
 <p>Bending moment <b id="torque" aria-live="polite">0.50 N·m</b></p>
 <small>Force × perpendicular offset in meters. Values are illustrative.</small></aside></div></section>
-<section class="part"><h2>Conclusions</h2><div><p>I now start a fixture review by tracing the load all the way back to the support. That simple sketch often tells me which assumption to check first on the bench.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>I treat the fixture and the procedure as parts of the measurement system. A drawing records where the load should go. A usable test method also tells the next operator how to establish that same load path.</p></div></section>
 </div>
 <div class="study-nav"><a href="./#work">← All projects</a><a class="forward" href="qualification.html">Next · Hardware qualification →</a></div>
 </main>
