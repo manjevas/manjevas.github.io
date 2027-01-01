@@ -1,54 +1,344 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manjunath Srinivasa — Mechanical Engineering &amp; Hardware Reliability</title>
-<meta name="description" content="Manjunath Srinivasa, hardware reliability engineer in Greater Seattle. Mechanical testing, failure analysis, Python, AI tools and a personal Apple-1 emulator.">
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=honors-1">
-<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
-<script defer src="bracket.js"></script>
-<script defer src="site.js?v=studies-2"></script>
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<a href="#top" aria-label="Manjunath Srinivasa home"><img src="mark.svg" width="64" height="40" alt=""></a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button>
-</div></header>
-<main class="wrap" id="main">
-<section class="hero">
-<div class="intro"><div class="identity"><img alt="Manjunath Srinivasa" width="96" height="96" src="photos/portrait.jpg"><div><div class="label">Hardware reliability engineer</div><span>Greater Seattle</span></div></div>
-<h1>Manjunath<br>Srinivasa<span>.</span></h1>
-<p>I’m a mechanical engineer. I build test rigs, study how hardware fails and write software to make sense of what I measure.</p>
-<div class="actions"><a class="primary" href="#work">Read case studies <span>↓</span></a><a href="https://www.linkedin.com/in/manjunathsrinivasa/">LinkedIn ↗</a></div></div>
-<figure><canvas width="1440" height="868" role="img" aria-label="Illustration of a cantilever bracket. A downward load at the tip concentrates bending stress near the root fillet."></canvas>
-<div class="control"><label for="load">Applied load</label><input id="load" type="range" min="0" max="500" step="10" value="250" aria-describedby="caption"><output for="load">250 N</output></div>
-<figcaption id="caption">Illustrative stress pattern · Not a simulation result</figcaption>
-</figure>
-</section>
-<section id="work"><div class="heading"><h2>Selected work</h2><div class="label">01 — 06</div></div>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manjunath Srinivasa · Systems Map 2.0</title><link rel="icon" href="mark.svg"><meta name="description" content="Manjunath Srinivasa explores hardware reliability, vibration testing, field analytics, AI and computing through six engineering case studies and an interactive workbench.">
+<script>try{document.documentElement.dataset.theme=localStorage.mapPreviewTheme||'dark'}catch{}</script><style>*{box-sizing:border-box}
+:root{--bg:#fff;--ink:#101115;--muted:#464e5b;--line:#c7cdd6;--blue:#104be1;--red:#e72c30;--paper:#eaf2fe;--button:white;scroll-behavior:smooth}
+[data-theme=dark]{color-scheme:dark;--bg:#0e1118;--ink:#f7f9ff;--muted:#bdc6d8;--line:#343e51;--blue:#80aaff;--paper:#19253a;--red:#ff5257;--button:#091425}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.48 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(90%,1320px);margin:auto}
+button,a{cursor:pointer;color:inherit;text-decoration:none;font:inherit;font-weight:550}
+button{background:none;padding:0;border:0;text-align:left}
+a:hover,.project:hover strong,.mode:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.skip{position:fixed;top:-200px;z-index:1;background:var(--bg);padding:1em}
+.skip:focus{top:0}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.actions,.heading,footer,.control{display:flex;align-items:center}
+.bar{height:82px}
+.bar img,.mode svg{display:block}
+nav{margin-left:auto;gap:clamp(20px,3vw,44px);font-size:16px}
+.mode{margin-left:32px;padding:3px 0 3px 26px;border-left:1px solid var(--line)}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+[data-theme=dark] .bar img{filter:brightness(1.8) saturate(.7)}
+section{padding:clamp(40px,5vw,76px) 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:42% 57%;gap:1%;align-items:center;padding:clamp(46px,5vw,76px) 0}
+.label,time,figcaption{font:600 clamp(12px,1.12vw,16px)/1.4 Consolas,"Courier New",monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,strong,h3{font-family:Arial,sans-serif;letter-spacing:-.048em;line-height:1.06}
+h1{font-size:clamp(58px,6.85vw,102px);line-height:.94;letter-spacing:-.069em;margin:.29em 0 .32em}
+h1 span,h2 span{color:var(--red)}
+.intro p,#about p{font-size:clamp(18px,1.55vw,23px);line-height:1.42;letter-spacing:-.015em}
+.intro p{max-width:21em}
+.actions{gap:32px;margin-top:32px}
+.primary{display:inline-flex;gap:13px;align-items:center;background:var(--blue);color:var(--button);border-radius:7px;padding:13px 22px}
+.primary span{font-size:22px;line-height:1}
+.primary:hover{color:var(--button);filter:brightness(.9)}
+figure{min-width:0}
+canvas{display:block;width:100%;height:auto}
+.control{gap:20px;padding:0 4%;font-weight:550;font-size:clamp(15px,1.3vw,19px)}
+input{min-width:40px;width:100%;flex:1;cursor:pointer;height:32px;appearance:none;background:transparent;margin:0}
+input::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,var(--blue) var(--fill,50%),var(--line) 0)}
+input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border:3px solid var(--blue);background:var(--bg);border-radius:50%;margin-top:-8px}
+input::-moz-range-track{height:5px;background:var(--line)}
+input::-moz-range-progress{height:5px;background:var(--blue)}
+input::-moz-range-thumb{border:3px solid var(--blue);background:var(--bg);border-radius:50%;width:17px;height:17px}
+output{width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+figcaption{text-align:center;font:13px/1.25 "Segoe UI",Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:7px}
+#work{padding-top:34px}
+.heading,footer{justify-content:space-between}
+.heading{margin-bottom:28px}
+h2{font-size:clamp(35px,3.65vw,54px)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:42px 22px}
+.cards .project{grid-column:span 2;display:flex;flex-direction:column}
+
+.art{display:grid;place-items:center;width:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--bg) -45%,var(--paper) 90%);height:clamp(175px,17vw,252px);border-radius:5px}
+.art svg{height:100%;width:100%;min-height:0;transition:transform .35s}
+.project:hover .art svg{transform:scale(1.04)}
+strong{display:block;width:100%;margin:18px 0 9px;font-size:clamp(22px,2vw,30px);letter-spacing:-.04em}
+
+strong+span,.jobs p,footer{color:var(--muted);font-size:16px}
+ .apu1{background:repeating-linear-gradient(#ffffff07 0 1px,transparent 1px 4px),radial-gradient(ellipse,#192842,#060c1a);color:white;text-shadow:0 0 14px #8bbfff;font:700 62px Consolas,monospace}
+ .apu1 i{display:inline-block;width:.47em;height:.68em;background:#366eff;margin-left:6px;box-shadow:0 0 18px #1849ff}
+.split{display:grid;grid-template-columns:34% 1fr}
+article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}
+article+article{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.033em}
+.jobs p{grid-column:1/-1}
+#about p+p{margin-top:1em}
+#contact .actions{margin:0}
+footer{padding:26px 0;font-size:14px}
+@media(max-width:960px){
+.wrap{width:92%}.intro p{font-size:17px}.hero{grid-template-columns:45% 54%}.cards{column-gap:14px}strong{font-size:20px}.actions{gap:22px}.control{gap:12px}.split{grid-template-columns:30% 1fr}h1{font-size:7vw}
+}
+@media(max-width:760px){
+.wrap{width:89%}.bar{height:66px}.bar img{width:44px}nav{gap:16px;font-size:14px}.mode{margin-left:15px;padding-left:14px}.mode svg{width:19px}
+.hero,.split,.cards{display:flex;flex-direction:column;align-items:stretch;gap:30px}
+.hero{padding:44px 0 32px}.label{font-size:13px}h1{font-size:clamp(52px,13.7vw,82px)}.intro p{max-width:27em;font-size:18px}.actions{margin-top:24px;font-size:16px}.primary{padding:12px 17px}
+.control{padding:0}.art{height:clamp(196px,51vw,290px)}.heading{margin-bottom:20px}strong{font-size:25px;margin:15px 0 8px}.cards{gap:36px}.heading .label{font-size:11px}figcaption{font-size:12px}
+}
+@media(max-width:540px){nav{gap:13px;font-size:13px}nav a[href$="#about"]{display:none}.mode{padding:0;border:0;margin-left:13px}h3{font-size:19px}time{font-size:11px;letter-spacing:0}.bar img{width:39px}.heading h2{font-size:31px}}
+@media(max-width:365px){.bar img{width:32px}nav{gap:10px;font-size:12px}.heading .label{display:none}.control{font-size:14px}.actions{gap:15px}h1{font-size:13.5vw}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.art svg{transition:none}}
+
+.jobs article{gap:8px}
+.jobs article+article{margin-top:30px;padding-top:30px}
+.jobs article p:first-of-type{color:var(--blue);font-weight:600}
+.jobs .impact{color:var(--ink);font-size:17px;line-height:1.55;max-width:68ch}
+
+.identity{display:flex;gap:19px;align-items:center}
+.identity img{border-radius:50%;width:clamp(74px,7.7vw,110px);height:auto}
+.identity span{display:block;color:var(--muted);margin-top:3px;font-size:15px}
+.hero{padding:clamp(36px,4vw,64px) 0}
+.project{min-width:0;color:var(--ink);font-weight:400}
+.project strong{font-weight:700}
+.read{display:block;color:var(--blue);font-size:15px;font-weight:600;padding-top:16px;margin-top:auto}
+.project:hover .read{text-decoration:underline;text-underline-offset:4px}
+.art img,.personal img{width:100%;height:100%;display:block;object-fit:cover;min-width:0;min-height:0}
+.art{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.art img{transition:transform .35s}
+.project:hover .art img{transform:scale(1.025)}
+.art.test-rig img{object-position:80% 50%}
+.art.qualification img{object-position:15% 58%}
+.terminal{text-align:center;letter-spacing:.035em}
+.terminal small{display:block;font:14px monospace;letter-spacing:.15em;margin-top:9px;color:#c0d4f8;text-shadow:none}
+.personal{width:82%;margin-top:28px}
+.personal img{height:auto;border-radius:6px}
+.personal figcaption,.study figcaption{text-align:left;margin-top:9px;line-height:1.45}
+.study{max-width:1110px}
+.study-nav,.links{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0;font-size:16px}
+.study-nav a,.links a{color:var(--blue)}
+.study-nav a:hover,.links a:hover{text-decoration:underline}
+.study-nav .forward{text-align:right}
+.opening{display:grid;grid-template-columns:1fr 44%;align-items:center;gap:5%;padding:clamp(22px,4vw,60px) 0 clamp(30px,4vw,58px)}
+.opening h1{font-size:clamp(42px,4.5vw,64px);line-height:1.02;letter-spacing:-.055em;margin:16px 0 32px;text-wrap:balance}
+.study h2{font-size:clamp(23px,2vw,29px);letter-spacing:-.032em}
+.opening h2{font-size:20px;margin-bottom:9px}
+.study p{font-size:clamp(17px,1.45vw,20px);line-height:1.56;letter-spacing:-.01em}
+.study .art{height:auto;aspect-ratio:1.65}
+.study .ai-reliability img{object-position:50% 50%}
+.part{display:grid;grid-template-columns:24% 1fr;padding:30px 0;gap:15px}
+.part>div{max-width:740px}
+.calc{border-left:3px solid var(--blue);margin-top:22px;padding:22px 24px;background:var(--paper)}
+.calc .control{padding:0;margin:10px 0;font-size:16px}
+.calc b{color:var(--blue);white-space:nowrap}
+.calc small{display:block;margin-top:9px;color:var(--muted)}
+.calc output{width:auto;min-width:6ch}
+.study .apu1{font:16px/1.5 monospace;text-shadow:none}
+.trace{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;width:90%;max-width:365px}
+.trace select{font:inherit;background:#192842;color:white;border:1px solid #adc8ff;padding:5px 10px;border-radius:4px;cursor:pointer}
+.trace output,.trace small{width:auto;text-align:left;grid-column:1/-1;color:#d0e1ff}
+.trace output{color:white;border-top:1px solid #40506b;padding-top:14px}
+.links{justify-content:flex-start;flex-wrap:wrap;padding:16px 0 0}
+@media(max-width:960px){
+.identity{gap:12px}.identity .label{font-size:12px;letter-spacing:.02em}.identity span{font-size:14px}
+.actions{gap:18px;font-size:16px}.primary{padding:12px 15px}
+.study .apu1{font-size:14px}
+.study .art{aspect-ratio:1.55}
+}
+@media(max-width:760px){
+.identity img{width:78px}.intro .actions{gap:18px}
+.personal{width:min(100%,480px);margin-top:20px}
+.personal img{aspect-ratio:1.5;object-fit:cover;object-position:50% 28%}
+#about .personal img{object-position:50% 56%}
+.opening,.part{display:block}
+.opening h1{font-size:clamp(38px,9vw,55px);margin-bottom:24px}
+.opening figure{margin-top:24px}
+.part{padding:24px 0}.part h2{margin-bottom:11px}
+.study-nav{font-size:14px;padding:23px 0}.study-nav .label{font-size:11px}
+.calc{padding:16px 14px}.calc .control{gap:8px;font-size:14px}
+.study .apu1{min-height:205px}.trace{gap:12px}
+}
+@media(max-width:380px){.intro .actions{font-size:14px;gap:13px}.identity img{width:62px}.identity .label{letter-spacing:0}.study .apu1{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.art img{transition:none}}
+@media print{
+:root,[data-theme=dark]{--ink:#111;--muted:#333;--bg:#fff;--blue:#003699;color-scheme:light}
+header,footer,.study-nav,.control,.skip{display:none}
+.study{width:100%}.opening,.part{padding:10pt 0;break-inside:avoid}
+.study h1{font-size:26pt;margin:8pt 0}.study p{font-size:10pt;line-height:1.32}.study h2{font-size:14pt}
+.study .opening{display:grid;grid-template-columns:56% 40%;gap:4%}.part{display:grid;grid-template-columns:20% 1fr}
+.calc{margin:6pt 0 0;padding:5pt 10pt}.study figure{margin:0}.study figcaption,.calc small{font-size:8pt}
+.study .apu1{color:black;background:white;font-size:9pt}.trace output,.trace small{color:black}
+}
+
+.part p+p{margin-top:1em}
+.honor-groups{display:grid;grid-template-columns:42% 1fr;gap:4%;margin-top:30px}
+.honor-groups h3{margin-bottom:20px}
+.distinction h4{margin:6px 0;font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.distinction p{font-size:17px;line-height:1.5;max-width:60ch}
+.distinction+.distinction{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:760px){.honor-groups{grid-template-columns:1fr;gap:32px}}
+.awards{display:flex;gap:clamp(16px,3vw,42px)}
+.awards img{display:block;height:clamp(185px,23vw,276px);width:auto;border-radius:5px}
+.awards figcaption{margin-top:12px;color:var(--blue);font-weight:600;font-size:15px}
+.awards span{display:block;color:var(--ink)}
+@media(max-width:760px){.awards img{height:clamp(166px,61vw,280px)}}
+
+[hidden]{display:none!important}
+:root{--bg:white;--ink:#04115c;--blue:#0645b5;--red:#ad4900;--green:#067034;--paper:#eff6ff;--line:#c7d6e7;--wash:#dfedff;scroll-behavior:auto}
+[data-theme=dark]{--bg:#030634;--ink:#fff;--muted:#c1cbe7;--blue:#94bcff;--green:#58e39a;--red:#ff9933;--paper:#0b1452;--line:#303e79;--wash:#102272;--button:#030634}
+.wrap{max-width:1160px}
+header{position:sticky;top:0;z-index:9;background:var(--bg)}
+.skip{z-index:12}
+.bar{height:68px}
+.brand{display:flex;align-items:center;gap:12px;font:bold 18px Arial;letter-spacing:-.04em}
+.brand svg{color:var(--red);width:42px}
+nav{gap:2vw;font-size:15px}
+#menu{display:none}
+[id]{scroll-margin-top:74px}
+[tabindex="-1"]:focus{outline:none}
+.sky{background:radial-gradient(ellipse 60% 55% at 50% 51%,var(--wash),transparent);border-bottom:1px solid var(--line)}
+.lead{text-align:center;padding:clamp(34px,5vh,64px) 0 42px}
+.label{color:var(--red);letter-spacing:.14em;font-size:13px}
+.lead h1{font-size:clamp(40px,5.5vw,80px);margin:17px auto 12px;text-wrap:balance}
+.lead h1:after{content:"";display:block;width:74px;margin:20px auto 0;height:3px;background:var(--green)}
+.lead>p{font-size:clamp(16px,1.5vw,21px);color:var(--muted);text-wrap:balance}
+#orbit{position:relative;max-width:1000px;margin:12px auto;height:clamp(295px,38vh,400px)}
+#orbit:before,#paths{content:"";position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#orbit:before{background:radial-gradient(var(--blue) .7px,transparent 1px) center/16px 16px;opacity:.28;mask-image:radial-gradient(ellipse,black 30%,transparent 74%)}
+#paths{fill:none;stroke:var(--blue);stroke-opacity:.44}
+#paths ellipse{stroke-dasharray:2 6}
+#paths .hot,#paths .linked{stroke:var(--green);stroke-opacity:1;stroke-width:2}
+#paths .hot{stroke:var(--red);stroke-dasharray:16 5;animation:pulse 2s linear infinite}
+@keyframes pulse{to{stroke-dashoffset:42}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.face,#orbit button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.face{width:clamp(114px,14vw,169px);aspect-ratio:1;border-radius:50%;border:2px solid var(--red);padding:6px;background:var(--bg);outline:1px dashed var(--green);outline-offset:7px}
+.face:hover,.face:focus-visible{outline:3px solid var(--green)}
+.face img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#orbit button{font:600 clamp(14px,1.18vw,17px) Consolas,monospace;background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:12px 19px;white-space:nowrap;left:22%;display:flex;align-items:center;gap:9px}
+#orbit button:before{content:"";height:8px;width:8px;background:var(--green);border-radius:50%;flex:none}
+#orbit button:nth-of-type(even){left:78%}
+#orbit button:nth-of-type(-n+2){top:16%}
+#orbit button:nth-of-type(n+5){top:84%}
+#orbit button:nth-of-type(3){left:14%}
+#orbit button:nth-of-type(4){left:86%}
+#orbit button.related,#orbit button:hover{border-color:var(--green)}
+#orbit button[aria-pressed=true]{background:#06663d;color:white;border-color:#ff9933}
+#orbit button[aria-pressed=true]:before{background:#ff9933}
+#focusBox{border:1px solid var(--line);border-left:4px solid var(--red);background:var(--paper);padding:26px 3%;display:grid;grid-template-columns:42% 1fr;gap:3%;text-align:left;align-items:center;border-radius:8px;max-width:1060px;margin:auto}
+#focusBox h2{font-size:clamp(26px,2.6vw,36px);margin-top:10px}
+#note{color:var(--muted);font-size:16px}
+#jump,.switch{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:15px}
+#jump a,.experiment a,.ask{color:var(--red);font-weight:650}
+#jump a+a,.pull,#error{color:var(--green)}
+#jump a:hover,.experiment a:hover{text-decoration:underline}
+.ask{margin-top:auto;padding-top:18px;font-size:15px}
+.switch{margin:0 0 26px;border-bottom:1px solid var(--line)}
+.switch button{padding:10px 0}
+.switch [aria-pressed=true]{color:var(--green);border-bottom:3px solid}
+.experiment{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:5%}
+.sketch{border-radius:8px;background:white;color:navy}
+.sketch svg{width:100%;display:block}
+.hand{font:italic 22px Georgia;stroke:none;fill:#107508}
+.experiment h3,#life{font-size:32px;margin:14px 0}
+.experiment p{margin:14px 0}
+.experiment small{color:var(--muted)}
+#temp{min-width:0}
+@media(max-width:990px){
+#menu{display:block;margin-left:auto;font-size:15px}
+#links{display:none;position:absolute;top:100%;left:0;width:100%;padding:16px 5%;background:var(--bg);border-block:1px solid var(--line)}
+#links.show{display:grid;grid-template-columns:1fr 1fr;gap:0}
+#links a{display:block;padding:10px 0}
+.mode{margin-left:16px;padding-left:16px}
+}
+@media(max-width:760px){
+.bar{height:60px}.brand{font-size:15px;gap:6px}.brand svg{width:29px}
+.lead{padding:30px 0}.lead .label{font-size:11px;letter-spacing:.08em}
+.lead h1{font-size:clamp(38px,9vw,50px)}
+#orbit{height:302px;max-width:470px}
+.face{width:92px}
+#orbit button:nth-of-type(n){width:48%;white-space:normal;justify-content:center;text-align:center;font-size:13px;line-height:1.1;padding:4px 7px;height:42px;gap:4px;left:25%;top:8%}
+#orbit button:nth-of-type(n+3){top:24%}
+#orbit button:nth-of-type(n+5){top:90%}
+#orbit button:nth-of-type(even){left:75%}
+.face{top:56%}
+#focusBox,.experiment{grid-template-columns:100%;gap:16px}
+#focusBox{padding:18px}#note{font-size:15px}#jump{font-size:14px}
+#bench .label{display:none}
+}
+@media(max-width:760px){
+#orbit button:nth-of-type(n){width:46%;font-size:12px}
+.lead{padding-top:22px}
+#orbit{height:282px}
+#orbit button:nth-of-type(n+3):nth-of-type(-n+4){top:25%}
+}
+@media(max-width:370px){.brand{font-size:13px}.mode{margin-left:9px;padding-left:9px}#orbit button:nth-of-type(n){font-size:11px}}
+@media(min-width:761px) and (max-height:800px){
+.lead{padding:24px 0}
+#orbit{height:clamp(246px,36vh,283px);margin:6px auto}
+#focusBox{padding-block:18px}
+.face{max-width:142px}
+}
+</style></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="bar wrap"><a class="brand" href="#top"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 48"><path fill="currentColor" d="M2 45V3h8l17 16L44 3h34L68 13H48L27 33 12 18v27zm18 0 10-10h32l3-3-3-4H39l10-10h17l12 14-12 13Z"/></svg> Manjunath Srinivasa</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav id="links"><a href="#work">Work</a><a href="#bench">Workbench</a><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button></div></header>
+<main id="main"><div id="home">
+<div class="sky"><div class="wrap lead"><div class="label">Manjunath Srinivasa · Reliability engineer</div>
+<h1>How does it all fit together?</h1>
+<p>I follow the connections between hardware, software and the people who use them.</p>
+<div id="orbit" role="group" aria-label="Choose a field to explore">
+<svg id="paths" aria-hidden="true"></svg>
+<a href="#about" class="face" aria-label="About Manjunath"><img src="photos/portrait.jpg" alt="Manjunath Srinivasa"></a>
+<button>Mechanical engineering</button><button>Reliability</button><button>Computing</button><button>AI &amp; analytics</button><button>Workbench</button><button>Beyond engineering</button></div>
+<div id="focusBox" aria-live="polite"><div><div id="pair" class="label"></div><h2 id="topic"></h2></div><div><p id="note"></p><div id="jump"></div></div></div></div></div>
+<div class="wrap"><section id="work"><div class="heading"><h2>Selected work</h2><div class="label">06 case studies</div></div>
 <div class="cards">
-<a href="vibration.html" class="project"><span aria-hidden="true" class="art test-rig"><img src="photos/engine.jpg" alt="" loading="lazy"></span>
-<strong>Random vibration testing</strong><span>Turning field accelerometer data into shaker profiles and comparing measured response with FEA.</span><span class="read">Read case study →</span></a>
-<a href="qualification.html" class="project"><span aria-hidden="true" class="art qualification"><img src="photos/campus.jpg" alt="" loading="lazy"></span>
-<strong>Hardware qualification</strong><span>Using failure modes and sample size to decide what a qualification test can establish.</span><span class="read">Read case study →</span></a>
-<a href="field-data.html" class="project"><span aria-hidden="true" class="art field-data"><svg viewBox="0 0 400 230" role="img" aria-label="Illustrative lifetimes. A, C and E fail at four, eight and six months. B, D and F last at least twelve, ten and twelve months." font-family="monospace" font-size="13" fill="var(--ink)"><path d="M54 26V182" stroke="var(--line)"/><text x="54" y="201" text-anchor="middle">0</text><path d="M129 26V182" stroke="var(--line)"/><text x="129" y="201" text-anchor="middle">3</text><path d="M204 26V182" stroke="var(--line)"/><text x="204" y="201" text-anchor="middle">6</text><path d="M279 26V182" stroke="var(--line)"/><text x="279" y="201" text-anchor="middle">9</text><path d="M354 26V182" stroke="var(--line)"/><text x="354" y="201" text-anchor="middle">12</text><text x="24" y="48">A</text><path d="M54 44H154" stroke="var(--blue)" stroke-width="3"/><circle cx="154" cy="44" r="5" fill="var(--red)"/><text x="24" y="72">B</text><path d="M54 68H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 62v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="96">C</text><path d="M54 92H254" stroke="var(--blue)" stroke-width="3"/><circle cx="254" cy="92" r="5" fill="var(--red)"/><text x="24" y="120">D</text><path d="M54 116H304" stroke="var(--blue)" stroke-width="3"/><path d="M304 110v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="144">E</text><path d="M54 140H204" stroke="var(--blue)" stroke-width="3"/><circle cx="204" cy="140" r="5" fill="var(--red)"/><text x="24" y="168">F</text><path d="M54 164H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 158v12" stroke="var(--blue)" stroke-width="3"/><text x="204" y="222" text-anchor="middle">Months in service</text></svg></span>
-<strong>Field reliability analytics</strong><span>Modeling censored lifetimes in Python and testing forecasts against field observations.</span><span class="read">Read case study →</span></a>
-<a href="apu1.html" class="project"><span aria-hidden="true" class="art apu1"><span class="terminal">APU1<i></i><small>MOS 6502  /  C</small></span></span>
-<strong>APU1, an Apple-1 emulator</strong><span>Learning how a processor works, how a computer fits together and what an operating system does.</span><span class="read">Read case study →</span></a>
-<a href="ai-reliability.html" class="project"><span aria-hidden="true" class="art ai-reliability"><img src="photos/seattle.jpg" alt="" loading="lazy"></span>
-<strong>Reliability engineering agent</strong><span>Building an AI agent to assess repairable systems, track field performance and measure reliability growth.</span><span class="read">Read case study →</span></a>
-<a href="bend-test.html" class="project"><div class="art bend" aria-hidden="true"><svg role="img" aria-label="Illustration of three signals recorded at common sample times" viewBox="0 0 400 230" fill="none" stroke-width="2.5"><g stroke="var(--line)" stroke-width="1"><path d="M114 22V198"/><path d="M142 22V198"/><path d="M170 22V198"/><path d="M198 22V198"/><path d="M226 22V198"/><path d="M254 22V198"/><path d="M282 22V198"/><path d="M310 22V198"/><path d="M338 22V198"/><path d="M366 22V198"/></g><g font-size="13" font-family="monospace" fill="var(--ink)"><text x="18" y="54">Load</text><text x="18" y="114">Travel</text><text x="18" y="174">Strain</text><text x="193" y="218">Time →</text></g><path stroke="var(--blue)" d="M114 73L198 51L254 32L282 49L366 25M114 134L366 83M114 194L254 165L282 142L366 137"/><path stroke="var(--red)" stroke-dasharray="4 4" d="M254 17V198"/><g fill="var(--red)"><circle cx="254" cy="32" r="4"/><circle cx="254" cy="105.67" r="4"/><circle cx="254" cy="165" r="4"/></g></svg></div>
-<strong>Bend test instrumentation</strong><span>Upgrading a load frame to capture strain, force and travel on a common clock.</span><span class="read">Read case study →</span></a>
+<a href="#vibration" class="project" data-order="1"><span aria-hidden="true" class="art test-rig"><img src="photos/engine.jpg" alt="" loading="lazy"></span>
+<strong>Random vibration testing</strong><span>Turning field accelerometer data into shaker profiles and comparing measured response with FEA.</span><span class="ask">How do you bring the road into a lab? <i>↗</i></span></a>
+<a href="#qualification" class="project" data-order="2"><span aria-hidden="true" class="art qualification"><img src="photos/campus.jpg" alt="" loading="lazy"></span>
+<strong>Hardware qualification</strong><span>Using failure modes and sample size to decide what a qualification test can establish.</span><span class="ask">What does a passing test prove? <i>↗</i></span></a>
+<a href="#field-data" class="project" data-order="3"><span aria-hidden="true" class="art field-data"><svg viewBox="0 0 400 230" role="img" aria-label="Illustrative lifetimes. A, C and E fail at four, eight and six months. B, D and F last at least twelve, ten and twelve months." font-family="monospace" font-size="13" fill="var(--ink)"><path d="M54 26V182" stroke="var(--line)"/><text x="54" y="201" text-anchor="middle">0</text><path d="M129 26V182" stroke="var(--line)"/><text x="129" y="201" text-anchor="middle">3</text><path d="M204 26V182" stroke="var(--line)"/><text x="204" y="201" text-anchor="middle">6</text><path d="M279 26V182" stroke="var(--line)"/><text x="279" y="201" text-anchor="middle">9</text><path d="M354 26V182" stroke="var(--line)"/><text x="354" y="201" text-anchor="middle">12</text><text x="24" y="48">A</text><path d="M54 44H154" stroke="var(--blue)" stroke-width="3"/><circle cx="154" cy="44" r="5" fill="var(--red)"/><text x="24" y="72">B</text><path d="M54 68H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 62v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="96">C</text><path d="M54 92H254" stroke="var(--blue)" stroke-width="3"/><circle cx="254" cy="92" r="5" fill="var(--red)"/><text x="24" y="120">D</text><path d="M54 116H304" stroke="var(--blue)" stroke-width="3"/><path d="M304 110v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="144">E</text><path d="M54 140H204" stroke="var(--blue)" stroke-width="3"/><circle cx="204" cy="140" r="5" fill="var(--red)"/><text x="24" y="168">F</text><path d="M54 164H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 158v12" stroke="var(--blue)" stroke-width="3"/><text x="204" y="222" text-anchor="middle">Months in service</text></svg></span>
+<strong>Field reliability analytics</strong><span>Modeling censored lifetimes in Python and testing forecasts against field observations.</span><span class="ask">Does the risk of failure change with age? <i>↗</i></span></a>
+<a href="#apu1" class="project" data-order="4"><span aria-hidden="true" class="art apu1"><span class="terminal">APU1<i></i><small>MOS 6502  /  C</small></span></span>
+<strong>APU1, an Apple-1 emulator</strong><span>Learning how a processor works, how a computer fits together and what an operating system does.</span><span class="ask">What does a computer do with a keystroke? <i>↗</i></span></a>
+<a href="#ai-reliability" class="project" data-order="5"><span aria-hidden="true" class="art ai-reliability"><img src="photos/seattle.jpg" alt="" loading="lazy"></span>
+<strong>Reliability engineering agent</strong><span>Building an AI agent to assess repairable systems, track field performance and measure reliability growth.</span><span class="ask">What happens after a repair? <i>↗</i></span></a>
+<a href="#bend-test" class="project" data-order="6"><div class="art bend" aria-hidden="true"><svg role="img" aria-label="Illustration of three signals recorded at common sample times" viewBox="0 0 400 230" fill="none" stroke-width="2.5"><g stroke="var(--line)" stroke-width="1"><path d="M114 22V198"/><path d="M142 22V198"/><path d="M170 22V198"/><path d="M198 22V198"/><path d="M226 22V198"/><path d="M254 22V198"/><path d="M282 22V198"/><path d="M310 22V198"/><path d="M338 22V198"/><path d="M366 22V198"/></g><g font-size="13" font-family="monospace" fill="var(--ink)"><text x="18" y="54">Load</text><text x="18" y="114">Travel</text><text x="18" y="174">Strain</text><text x="193" y="218">Time →</text></g><path stroke="var(--blue)" d="M114 73L198 51L254 32L282 49L366 25M114 134L366 83M114 194L254 165L282 142L366 137"/><path stroke="var(--red)" stroke-dasharray="4 4" d="M254 17V198"/><g fill="var(--red)"><circle cx="254" cy="32" r="4"/><circle cx="254" cy="105.67" r="4"/><circle cx="254" cy="165" r="4"/></g></svg></div>
+<strong>Bend test instrumentation</strong><span>Upgrading a load frame to capture strain, force and travel on a common clock.</span><span class="ask">When did the strain change? <i>↗</i></span></a>
 </div>
 </section>
+<section id="bench"><div class="heading"><h2>On the workbench</h2><div class="label">Interactive</div></div>
+<div class="switch"><button aria-pressed="true" aria-controls="coffee">Gaggia Classic</button><button aria-pressed="false" aria-controls="stress">Cantilever bracket</button></div>
+<div id="coffee" class="experiment"><div class="sketch">
+<svg viewBox="0 0 398 360" role="img" aria-label="Exploded drawing of an espresso filter basket, portafilter and handle">
+<defs>
+<pattern id="hatchms" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path stroke="currentColor" stroke-width=".8" d="M0 0V5"/></pattern>
+<pattern id="holesms" width="5" height="4" patternUnits="userSpaceOnUse"><circle r=".85" cx="2" cy="2" fill="currentColor"/></pattern>
+</defs>
+<g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round">
+<path d="M145 20V330M43 204H255M73 73V203M217 73V203" stroke-dasharray="7 5" opacity=".5"/>
+<g fill="#ffffff"><path d="M76 75L86 131C91 159 199 159 204 131L214 75Z"/><ellipse cx="145" cy="75" rx="77" ry="25"/><ellipse cx="145" cy="75" rx="68" ry="20"/><ellipse cx="145" cy="82" rx="55" ry="12" fill="url(#holesms)"/></g>
+<path d="M76 80Q88 99 135 100L136 150Q91 147 86 132Z" fill="url(#hatchms)" stroke="none"/>
+<path d="M80 96C90 124 202 122 210 96M81 101C90 129 202 127 209 101M86 126C94 151 197 151 204 126"/>
+<path d="M124 249V279Q144 292 166 279V248" fill="#ffffff"/><ellipse cx="145" cy="279" rx="21" ry="7" fill="url(#hatchms)"/>
+<path d="M67 203V236C75 279 215 279 223 236V203" fill="#ffffff"/>
+<path d="M68 204V236Q77 260 139 267V233Z" fill="url(#hatchms)" stroke="none"/>
+<path d="M67 207C75 247 215 247 223 207M68 230C80 266 211 266 223 230"/>
+<ellipse cx="145" cy="203" rx="78" ry="29" fill="#ffffff"/><ellipse cx="145" cy="203" rx="64" ry="21" fill="url(#hatchms)"/>
+<path d="M89 213C109 195 182 195 201 213Q151 235 89 213Z" fill="#ffffff"/>
+<path d="M68 205L50 202V190L67 184L83 187L69 197ZM205 185L221 181L237 190V201L222 205L219 195Z" fill="#ffffff"/>
+<path d="M50 190L69 197M221 195L237 190"/>
+<g transform="translate(202 225) rotate(28)">
+<path d="M0 -12Q-11 -1 0 12H43V-12Z" fill="url(#hatchms)"/>
+<path d="M33 -16Q21 0 33 16L53 17Q72 12 146 20Q166 19 166 0Q166 -19 146 -20Q72 -12 53 -17Z" fill="#ffffff"/>
+<path d="M35 -16Q24 0 35 16L50 17Q39 -1 50 -17Z" fill="url(#hatchms)"/>
+<path d="M53 7L146 7Q159 6 165 0Q166 19 146 20L53 17Z" fill="url(#hatchms)"/><path d="M55 -10L147 -14M150 -19Q166 0 150 19"/>
+</g>
+<g stroke="#107508" stroke-width="1.2"><path d="M204 116L249 80H284M80 241L41 280V294"/><circle r="3" cx="204" cy="116" fill="#ff9933"/><circle r="3" cx="80" cy="241" fill="#ff9933"/></g>
+<text class="hand" x="248" y="68" transform="rotate(-5 248 68)">basket</text><text class="hand" x="17" y="316" transform="rotate(-6 17 316)">portafilter</text>
+<g stroke-width=".8"><path d="M12 19H26M19 12V26M372 340H386M379 333V347"/></g>
+</g></svg></div><div><div class="label">01 / Feedback control</div><h3>Chasing a better espresso</h3><p>I fitted a PID controller to my Gaggia Classic to dial in the flavor notes I wanted. Temperature was one variable I could control while experimenting with a shot.</p>
+<p>Try moving the target above or below a fixed sensor reading of 92 °C. The difference is the error a controller uses alongside its history and rate of change.</p>
+<div class="control"><label for="temp">Target</label><input id="temp" type="range" min="87" max="97" step=".5" value="93"><output for="temp" id="degrees"></output></div><p id="error" aria-live="polite"></p><small>Illustrative readings · No machine data</small></div></div>
+<div id="stress" class="experiment" hidden><figure><canvas width="1440" height="868" role="img" aria-label="Illustration of a cantilever bracket. A downward load at the tip concentrates bending stress near the root fillet."></canvas>
+<div class="control"><label for="load">Applied load</label><input id="load" type="range" min="0" max="500" step="10" value="250" aria-describedby="caption"><output for="load">250 N</output></div>
+<figcaption id="caption">Illustrative stress pattern · Not a simulation result</figcaption>
+</figure><div><div class="label">02 / Mechanics</div><h3>Where does the load go?</h3><p>Move the slider to load the free end. The bending moment increases with distance from the load, reaching its maximum at the fixed end.</p><p>How would I check that prediction on a real part? That’s where strain gauges and synchronized measurements come in.</p><a href="#bend-test">Explore bend test instrumentation →</a></div></div></section>
 <section class="split" id="experience"><div><h2>Experience</h2><figure class="personal"><img src="photos/cincinnati.jpg" alt="Manjunath with the Cincinnati skyline and bridges behind him" loading="lazy"><figcaption>Cincinnati, 2017 · My graduate school years</figcaption></figure></div>
 <div class="jobs">
-<article><h3>Amazon</h3><time>2026 – Present</time><p>Senior Hardware Reliability Engineer</p><p class="impact">I lead reliability qualification for EV chargers and investigate failures in service. I built a <a href="field-data.html">field reliability dashboard</a> to study how failure risk changes as equipment ages and to check forecasts against observed failures.</p>
-<p class="impact">I built an <a href="ai-reliability.html">AI agent for reliability engineering</a> that helps teams evaluate and document reliability programs for repairable systems. Engineers can use it to assess design risks, review repeat failures and track reliability growth after corrective actions.</p></article>
+<article><h3>Amazon</h3><time>2026 – Present</time><p>Senior Hardware Reliability Engineer</p><p class="impact">I lead reliability qualification for EV chargers and investigate failures in service. I built a <a href="#field-data">field reliability dashboard</a> to study how failure risk changes as equipment ages and to check forecasts against observed failures.</p>
+<p class="impact">I built an <a href="#ai-reliability">AI agent for reliability engineering</a> that helps teams evaluate and document reliability programs for repairable systems. Engineers can use it to assess design risks, review repeat failures and track reliability growth after corrective actions.</p></article>
 <article><h3>Microsoft</h3><time>2022 – 2025</time><p>Hardware Reliability Engineer</p><p class="impact">I led reliability testing for consumer electronics from early prototypes through production. I automated parts of test planning and reporting, and mentored engineers and interns in failure analysis.</p></article>
 <article><h3>Cummins</h3><time>2017 – 2022</time><p>Senior Applied Mechanics Engineer</p><p class="impact">I analyzed field accelerometer data to develop random vibration test profiles. I designed fixtures, instrumented components with accelerometers and strain gauges, and ran shaker tests to reproduce the vibration loads measured in service.</p>
 <p class="impact">I used finite element analysis (FEA) to simulate the shaker tests. I compared modal, harmonic and random vibration predictions with measurements of structural response, including strain. My work also included static structural and transient thermal analyses.</p></article>
@@ -75,14 +365,337 @@
 <p>I helped test how an exhaust aftertreatment system responded to thermal cycling and random vibration applied together.</p>
 </div></div>
 </div></section>
-<section class="split" id="about"><div><h2>About</h2><figure class="personal"><img src="photos/lake.jpg" alt="Manjunath overlooking a lake between forested hills" loading="lazy"><figcaption>Away from the bench</figcaption></figure></div><div><p>I studied mechanical engineering at NITK Surathkal. During my master’s research at the University of Cincinnati, I learned to work backward from measured vibrations to understand how a structure behaves. I bring that same approach to hardware reliability.</p>
+<section class="split" id="about"><div><h2>About</h2><figure class="personal"><img src="photos/lake.jpg" alt="Manjunath overlooking a lake between forested hills" loading="lazy"><figcaption>Away from the bench · <a href="#life">Beyond engineering ↗</a></figcaption></figure></div><div><p>I studied mechanical engineering at NITK Surathkal. During my master’s research at the University of Cincinnati, I learned to work backward from measured vibrations to understand how a structure behaves. I bring that same approach to hardware reliability.</p>
 <p>I’ve always believed that change is the only constant. I’ve worked on everything from two-wheeler brakes to consumer electronics and outdoor EV chargers. What still surprises me is how differently two people can use the same product.</p>
 <p>Those differences help me decide which loads to reproduce in the lab, what to simulate and which risks to address before launch. When something fails in the field, I work backward again to see which assumptions we need to revisit.</p>
-<p>The physics hasn’t changed, and neither has my curiosity.</p>
-<p>Away from my desk, I’m usually tinkering with a project at home, reading a book, listening to music, playing my guitar or hiking in the Pacific Northwest.</p>
+<p class="pull">The physics hasn’t changed, and neither has my curiosity.</p>
+<h3 id="life">Beyond engineering</h3><p>Away from my desk, I’m usually tinkering with a project at home, reading a book, listening to music, playing my guitar or hiking in the Pacific Northwest.</p>
 <p>I love to cook, and I can’t resist making a fresh batch of dose batter and having friends over for Bengaluru masala dose and strong coffee. I even fitted my Gaggia Classic with a PID controller so I could fine-tune the brew temperature and bring out the exact flavor notes I wanted.</p></div></section>
-<section class="split" id="contact"><h2>Get in touch<span>.</span></h2><div class="actions"><a class="primary" href="https://www.linkedin.com/in/manjunathsrinivasa/">LinkedIn ↗</a><a href="https://github.com/manjevas">GitHub ↗</a></div></section>
-</main>
-<footer class="wrap">Manjunath Srinivasa<a href="#top">Back to top ↑</a></footer>
+<section class="split" id="contact"><h2>Get in touch<span>.</span></h2><div class="actions"><a class="primary" href="https://www.linkedin.com/in/manjunathsrinivasa/">LinkedIn ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/manjevas">GitHub ↗</a></div></section>
 
-</body></html>
+</div></div><div class="wrap study" id="vibration" hidden>
+<div class="study-nav"><a href="#work">← Selected work</a><span class="label">Case study 01 / 06</span></div>
+<section class="opening"><div><div class="label">Structural dynamics · Cummins</div>
+<h1>From field vibration to shaker tests</h1>
+<h2>Synopsis</h2><p>At Cummins, I turned field accelerometer recordings into random vibration tests. I designed fixtures, instrumented the hardware and ran the tests, then compared the response with finite element analysis (FEA).</p></div>
+<figure><div class="art test-rig"><img src="photos/engine.jpg" alt="Manjunath beside a red engine on display" loading="eager"></div><figcaption>At an engine exhibit in 2017, early in my applied mechanics career.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>A shaker needs a repeatable input. In the field, the vibration at a mounting point changes with operating conditions. My challenge was to capture the frequency content that mattered to the structure in a profile we could reproduce in the lab.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p><b>Field measurements.</b> I processed acceleration histories by axis and described how the mean-square acceleration was distributed across frequency using power spectral density (PSD). I reduced the spectra to frequency and PSD breakpoints for a single-axis shaker profile.</p><p><b>Shaker testing.</b> I designed the fixture and instrumented the assembly with accelerometers and strain gauges. The input measurements told me what excitation reached the mounting points. Response measurements showed where the assembly amplified that input and how much local strain developed.</p><p><b>Model correlation.</b> I used modal analysis to identify natural frequencies and mode shapes, harmonic analysis to examine the response across frequency, and random vibration analysis to predict response under the PSD input. I compared the model with modal measurements and strain data at corresponding locations and orientations.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>I developed a repeatable, low-cost method for generating shaker profiles from field data. Cummins Emission Solutions recognized the work with its <a href="#recognition">global Technical Functional Excellence Award</a> in 2018. The test and simulation comparisons gave design teams physical measurements to use when reviewing model predictions.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Two profiles with the same overall root-mean-square acceleration can excite a structure very differently. If one concentrates more energy near a natural frequency, it can produce a larger local response. The example below moves the input between two bands while holding the total mean-square acceleration constant.</p>
+<aside class="calc">
+<div class="label">Illustration · Two frequency bands</div>
+<div class="control"><label for="share">Near resonance</label><input id="share" type="range" min="0" max="100" step="5" value="25" aria-describedby="band-note"><output id="fraction" for="share">25%</output></div>
+<p>Input RMS <b>1.00 g</b> &nbsp; Response RMS <b id="response" aria-live="polite">1.73 g</b></p>
+<small id="band-note">The slider sets the share of input mean-square acceleration near resonance. This simplified example assumes an acceleration gain of 3 there and 1 elsewhere. The two bands contribute independently, so their mean-square responses add. All values are illustrative.</small>
+</aside></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>I separate two questions in a correlation review. Did the shaker reproduce the intended input at the mounting points? Given that input, did the model predict the response we measured? That distinction helps me decide whether to revisit the setup, the model or the design.</p></div></section>
+</div>
+<div class="study-nav"><a href="#work">← All projects</a><a class="forward" href="#qualification">Next · Hardware qualification →</a></div>
+</div>
+<div class="wrap study" id="qualification" hidden>
+<div class="study-nav"><a href="#work">← Selected work</a><span class="label">Case study 02 / 06</span></div>
+<section class="opening"><div><div class="label">Physics of failure</div>
+<h1>Designing a defensible qualification plan</h1>
+<h2>Synopsis</h2><p>I led reliability qualification for consumer electronics subsystems. I had to decide which failure mechanisms to test, how to allocate limited hardware and what evidence would support a design decision.</p></div>
+<figure><div class="art qualification"><img src="photos/campus.jpg" alt="Manjunath in a yellow shirt beside the four-color Microsoft sign" loading="eager"></div><figcaption>On campus in 2022, the year I moved into consumer hardware reliability.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>A design team needs to know which risks a passing result retires. That gets difficult when several configurations compete for the same test units and a supplier’s existing qualification covers only part of the intended use.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I used design failure mode and effects analysis (DFMEA) to connect a loss of function to its possible physical causes. I worked with suppliers and system engineers to turn those risks into test conditions, measurable endpoints and acceptance criteria.</p><p>I adjusted the test plan to account for sample availability and reviewed the coverage with the system leads. For issues found in use, I worked back from the observed symptom to a reproduction test and checked proposed changes against that evidence.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>I closed gaps in qualification requirements, brought new subsystem designs through testing and documented the rationale for future programs. The team could see what had been tested and which assumptions still depended on the configuration or sample size.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Two ways to spend more lab time answer different questions. Extending a test on the same unit may expose wear. Adding independent units improves the evidence about unit-to-unit variation. With no failures, the lower confidence bound below applies only at the tested duration. Extrapolating beyond it would require a life model and a physical reason to trust it.</p><aside class="calc"><div class="label">Illustration · Zero failures</div>
+<div class="control"><label for="units">Units tested</label><input type="range" id="units" min="5" max="150" value="30"><output for="units" id="count">30</output></div>
+<p>Lower reliability bound <b id="bound" aria-live="polite">90.5%</b></p>
+<small>One-sided 95% exact binomial bound, 0.05<sup>1/n</sup>. Assumes independent, representative units tested to the same duration under the same conditions.</small></aside></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>I report a pass alongside the failure mode, exposure and population it covers. That gives the design team a way to decide whether a change calls for a new test or whether existing evidence still applies.</p></div></section>
+</div>
+<div class="study-nav"><a href="#work">← All projects</a><a class="forward" href="#field-data">Next · Field reliability analytics →</a></div>
+</div>
+<div class="wrap study" id="field-data" hidden>
+<div class="study-nav"><a href="#work">← Selected work</a><span class="label">Case study 03 / 06</span></div>
+<section class="opening"><div><div class="label">SQL · Python · Life data</div>
+<h1>From field records to a reliability forecast</h1>
+<h2>Synopsis</h2><p>I built a Python and SQL pipeline to study hardware failures in service. It had to answer two different questions. Does the risk of failure change as hardware ages? How many failures should a team plan for next?</p></div>
+<figure><div class="art field-data"><svg viewBox="0 0 400 230" role="img" aria-label="Illustrative lifetimes. A, C and E fail at four, eight and six months. B, D and F last at least twelve, ten and twelve months." font-family="monospace" font-size="13" fill="var(--ink)"><path d="M54 26V182" stroke="var(--line)"/><text x="54" y="201" text-anchor="middle">0</text><path d="M129 26V182" stroke="var(--line)"/><text x="129" y="201" text-anchor="middle">3</text><path d="M204 26V182" stroke="var(--line)"/><text x="204" y="201" text-anchor="middle">6</text><path d="M279 26V182" stroke="var(--line)"/><text x="279" y="201" text-anchor="middle">9</text><path d="M354 26V182" stroke="var(--line)"/><text x="354" y="201" text-anchor="middle">12</text><text x="24" y="48">A</text><path d="M54 44H154" stroke="var(--blue)" stroke-width="3"/><circle cx="154" cy="44" r="5" fill="var(--red)"/><text x="24" y="72">B</text><path d="M54 68H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 62v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="96">C</text><path d="M54 92H254" stroke="var(--blue)" stroke-width="3"/><circle cx="254" cy="92" r="5" fill="var(--red)"/><text x="24" y="120">D</text><path d="M54 116H304" stroke="var(--blue)" stroke-width="3"/><path d="M304 110v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="144">E</text><path d="M54 140H204" stroke="var(--blue)" stroke-width="3"/><circle cx="204" cy="140" r="5" fill="var(--red)"/><text x="24" y="168">F</text><path d="M54 164H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 158v12" stroke="var(--blue)" stroke-width="3"/><text x="204" y="222" text-anchor="middle">Months in service</text></svg></div><figcaption>Illustrative service histories. Dots mark failures. Ticks mark the end of observation for units still running.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>A single annualized rate hides the age mix of the installed population. A newer group may look better even when its underlying failure behavior is identical. I needed a comparison that accounted for each unit’s actual exposure.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I organized records by unit in SQL, classified events and calculated the time to failure or the last confirmed observation. I retained the latter as right-censored lifetimes. Those units tell us how long they survived, even though we never observed their failure.</p><p>In Python I fit Weibull models by cohort, checked aggregate estimates against an independent reporting source and automated the recurring analysis. For forecasting, I compared model predictions with subsequent observations over historical periods.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>Engineering teams adopted the dashboard and recurring reports. In one forecasting application the fitted model consistently predicted too many failures in backtesting. I switched that forecast to a recent observed rate and retained the lifetime analysis for understanding age effects.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>In the illustration, the three failed units contribute 18 months of service. The three still operating add 34 more. Excluding them would discard nearly two thirds of the observed exposure.</p><p>The Weibull shape parameter describes how the fitted hazard varies with age. A value above one implies increasing hazard under the model. That alone cannot identify a wear mechanism or establish that the next period’s population will behave the same way.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>I use lifetime models to examine age dependence and backtests to choose a forecast. In this case the simpler forecast earned its place by tracking the outcomes we actually observed.</p></div></section>
+</div>
+<div class="study-nav"><a href="#work">← All projects</a><a class="forward" href="#apu1">Next · APU1, an Apple-1 emulator →</a></div>
+</div>
+<div class="wrap study" id="apu1" hidden>
+<div class="study-nav"><a href="#work">← Selected work</a><span class="label">Case study 04 / 06</span></div>
+<section class="opening"><div><div class="label">Personal project · C</div>
+<h1>Emulating the Apple-1 in C</h1>
+<h2>Synopsis</h2><p>I wrote APU1, a simplified Apple-1 emulator in C, to learn how a computer works from the inside. Building it meant following individual 6502 instructions all the way to the keyboard and display.</p></div>
+<figure><div class="art apu1"><div class="trace"><label for="letter">Choose a lowercase key</label>
+<select id="letter"><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option><option>k</option><option>l</option><option>m</option><option>n</option><option>o</option><option>p</option><option>q</option><option>r</option><option>s</option><option>t</option><option>u</option><option>v</option><option>w</option><option>x</option><option>y</option><option>z</option></select>
+<output id="registers" for="letter">a  0x61 → A  0x41 → KBD  0xC1</output>
+<small>KBDCR &nbsp; 0xA7 → 0x27 on read</small></div></div><figcaption>This interactive example traces a letter through APU1’s keyboard logic without running the full emulator.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>I wanted to understand how a processor executes a program, how memory and devices work together, and what an operating system does for the programs I write. I picked a small computer so I could follow a single operation from beginning to end.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I separated instruction execution from address decoding. The CPU runs in its own thread. The bus routes memory accesses to storage or to the appropriate device handler, while SDL handles host input and display events.</p><p>For a lowercase letter, the keyboard handler normalizes the character to uppercase and sets bit 7. It writes the encoded byte to KBD and sets the keyboard control register, KBDCR, to 0xA7. A read of KBD clears the ready bit, leaving KBDCR at 0x27.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>I integrated the processor, bus, keyboard and display in a single C program. The trace above reproduces the letter conversion from the source. The emulator remains a work in progress, including support for additional symbols and tape input.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Choose the letter a. Its ASCII value is 0x61. Subtracting 0x20 gives 0x41, and setting the high bit yields 0xC1. Now consider the next poll. If the bus returned the right byte but left the ready bit set, software could process the same keystroke again. A test that checked only the returned byte would miss the bug.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>The keyboard gave me a concrete way to think about operating systems. In APU1 I can follow a program as it checks a device register and reads a byte. On a modern computer I can ask the operating system for input and leave those hardware details to a driver. Building the simpler machine helped me understand what that convenience buys me.</p><div class="links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/manjevas/apu1">APU1 source ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/manjevas/six502">six502 source ↗</a></div></div></section>
+</div>
+<div class="study-nav"><a href="#work">← All projects</a><a class="forward" href="#ai-reliability">Next · Reliability engineering agent →</a></div>
+</div>
+<div class="wrap study" id="ai-reliability" hidden>
+<div class="study-nav"><a href="#work">← Selected work</a><span class="label">Case study 05 / 06</span></div>
+<section class="opening"><div><div class="label">AI · Reliability growth</div>
+<h1>An AI agent for repairable systems</h1>
+<h2>Synopsis</h2><p>I built an AI agent to help engineers run a reliability program for repairable systems. It supports the work from an initial design assessment through field performance reviews, helping engineers measure reliability, identify improvements and document whether those changes worked.</p></div>
+<figure><div class="art ai-reliability"><img src="photos/seattle.jpg" alt="The glass and steel framework of the Spheres against the Seattle skyline" loading="eager"></div><figcaption>My view of the Spheres in downtown Seattle.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>A repair puts a system back in service. It can fail again. An engineer needs to know which failures recur, how much use the equipment sees between events and whether a corrective action changes that pattern. I wanted the agent to connect those field questions to the decisions engineers make during development.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p><b>Evaluate the design.</b> I built capabilities for assessing environmental stress, checking component derating and documenting the rationale behind test requirements. These give engineers a way to connect a potential failure mechanism with the conditions that could trigger it.</p><p><b>Measure field performance.</b> The agent helps engineers examine failure and repair histories alongside operating exposure. For a repairable system, the first failure is only one event in a longer history. Repeat events matter when estimating how often the equipment needs attention.</p><p><b>Assess reliability growth.</b> Engineers can use the agent to examine how the frequency of failures changes over time and after corrective actions. The comparison needs to account for changes in usage, equipment age and the mix of systems in service.</p><p><b>Document the program.</b> The agent helps capture the engineering rationale, assumptions and supporting analyses so the next review can revisit the original decision. I built regression tests to check the underlying tools as the agent evolved.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>Other engineering teams adopted the agent. One measurable benefit came from automating board model preparation, which shortened the time needed for design analysis. The broader capability is the connection between the design review and the field evidence engineers use to reassess it.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Consider an illustrative case. Before a design change, a group of repairable units records six failures in 6,000 operating hours. Afterward it records four in 4,000 hours. The failure count fell, but both periods average one failure per thousand operating hours.</p><p>I would look at which failure modes recurred, whether the modified units saw comparable duty and how much uncertainty remains. A drop in raw counts alone gives me no basis to claim reliability growth.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>I want an engineer to be able to return to a design decision months later and ask what we expected to improve, how we measured it and what the field evidence now tells us. That is the thread I built the agent to follow.</p></div></section>
+</div>
+<div class="study-nav"><a href="#work">← All projects</a><a class="forward" href="#bend-test">Next · Bend test instrumentation →</a></div>
+</div>
+<div class="wrap study" id="bend-test" hidden>
+<div class="study-nav"><a href="#work">← Selected work</a><span class="label">Case study 06 / 06</span></div>
+<section class="opening"><div><div class="label">Instrumentation · Python · LabVIEW</div><h1>Synchronizing a bend test</h1><h2>Synopsis</h2><p>I worked on a spherical bend test to investigate whether changes in strain rate could help identify solder joint cracking. A Python analysis script helped us examine the first traces. It also showed why we needed better measurements at the source.</p></div><figure><div class="art bend"><svg role="img" aria-label="Illustration of three signals recorded at common sample times" viewBox="0 0 400 230" fill="none" stroke-width="2.5"><g stroke="var(--line)" stroke-width="1"><path d="M114 22V198"/><path d="M142 22V198"/><path d="M170 22V198"/><path d="M198 22V198"/><path d="M226 22V198"/><path d="M254 22V198"/><path d="M282 22V198"/><path d="M310 22V198"/><path d="M338 22V198"/><path d="M366 22V198"/></g><g font-size="13" font-family="monospace" fill="var(--ink)"><text x="18" y="54">Load</text><text x="18" y="114">Travel</text><text x="18" y="174">Strain</text><text x="193" y="218">Time →</text></g><path stroke="var(--blue)" d="M114 73L198 51L254 32L282 49L366 25M114 134L366 83M114 194L254 165L282 142L366 137"/><path stroke="var(--red)" stroke-dasharray="4 4" d="M254 17V198"/><g fill="var(--red)"><circle cx="254" cy="32" r="4"/><circle cx="254" cy="105.67" r="4"/><circle cx="254" cy="165" r="4"/></g></svg></div><figcaption>Illustrative traces on separate scales. Each red dot marks a reading at the same instant.</figcaption></figure></section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>As a circuit board bends, the load frame measures force and travel while a strain gauge records local deformation. To interpret a sudden change in strain, we needed to know what the frame was doing at that instant.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I used Python to analyze the recorded signals and examine changes in strain over time. Differentiating a signal makes it especially sensitive to sampling intervals and measurement noise. Comparing separate channels adds another uncertainty if their clocks disagree.</p><p>I worked with the equipment manufacturer to increase the load frame’s sampling capability. A colleague and I updated the LabVIEW acquisition program so each strain measurement had a corresponding force and displacement reading.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>The upgraded system captured all three channels at a higher sampling rate on a common time base. Engineers could inspect force and displacement at the instant of a local strain change. The improvement carried over to subsequent tests on the same equipment.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>The red line in the illustration picks out one instant across three traces. A shift of even one sample can change which event appears to happen first. Synchronized measurements help establish that sequence, but a change in strain rate alone cannot confirm a crack. That interpretation still needs independent physical evidence.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>The original request was for help analyzing data. The more lasting contribution was changing how the lab collected it. A script can align recorded samples, but it cannot recover a transient the equipment never captured.</p></div></section>
+</div>
+<div class="study-nav"><a href="#work">← All projects</a><a class="forward" href="#vibration">Next · Random vibration testing →</a></div>
+</div>
+</main>
+<footer class="wrap"><a href="#top">↑ Systems map</a><a href="#contact">Get in touch ↗</a></footer><script>const $=id=>document.getElementById(id);
+const mode=document.querySelector(".mode");
+const root=document.documentElement;
+mode.setAttribute("aria-pressed",root.dataset.theme==="dark");
+mode.onclick=()=>{
+  const dark=root.dataset.theme!=="dark";
+  root.dataset.theme=dark?"dark":"light";
+  mode.setAttribute("aria-pressed",dark);
+  try{localStorage.mapPreviewTheme=root.dataset.theme}catch{}
+  if(typeof drawBracket==="function")drawBracket();
+};
+
+
+function slider(id,render){
+  const el=$(id);
+  if(!el)return;
+  const update=()=>{
+    el.style.setProperty("--fill",100*(el.value-el.min)/(el.max-el.min)+"%");
+    render(Number(el.value));
+  };
+  el.addEventListener("input",update);
+  update();
+}
+slider("share",n=>{
+  const share=n/100;
+  $("fraction").textContent=n+"%";
+  $("share").setAttribute("aria-valuetext",n+" percent near resonance");
+  $("response").textContent=Math.sqrt(9*share+(1-share)).toFixed(2)+" g";
+});
+slider("units",n=>{
+  $("count").textContent=n;
+  $("bound").textContent=(100*Math.pow(.05,1/n)).toFixed(1)+"%";
+});
+const letter=$("letter");
+if(letter){
+  const hex=n=>"0x"+n.toString(16).toUpperCase();
+  const trace=()=>{
+    const key=letter.value, code=key.charCodeAt(0), upper=code-32;
+    $("registers").textContent=key+" "+hex(code)+" → "+key.toUpperCase()+" "+hex(upper)+" → KBD "+hex(upper|0x80);
+  };
+  letter.addEventListener("change",trace);
+  trace();
+}
+
+/* A projected extrusion with a qualitative stress overlay. No solver data. */
+function drawBracket(){
+  const canvas=document.querySelector("canvas"), c=canvas.getContext("2d");
+  const load=document.querySelector("#load"), f=Number(load.value)/500;
+  document.querySelector("output[for=load]").textContent=load.value+" N";
+  load.setAttribute("aria-valuetext",load.value+" newtons");
+  load.style.setProperty("--fill",(100*f)+"%");
+  const dark=document.documentElement.dataset.theme==="dark";
+  const ink=dark?"#eef4ff":"#101621", blue=dark?"#85acff":"#104be1";
+  const edge="#364963", mesh="rgba(23,55,99,.34)", tau=2*Math.PI;
+  c.setTransform(2,0,0,2,0,0);
+  c.clearRect(0,0,720,434);
+  c.lineJoin="round"; c.lineCap="round";
+  function gradient(x,y,u,v,...colors){
+    const g=c.createLinearGradient(x,y,u,v);
+    colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g;
+  }
+  function stroke(p,color=edge,w=1){
+    c.strokeStyle=color;c.lineWidth=w;c.stroke(p);
+  }
+  function line(x,y,X,Y,color,w){
+    const p=new Path2D();p.moveTo(x,y);p.lineTo(X,Y);stroke(p,color,w);
+  }
+  function fill(p,color){c.fillStyle=color;c.fill(p,"evenodd")}
+  function disc(x,y,r){
+    const p=new Path2D();p.arc(x,y,r,0,tau);return p;
+  }
+  function grid(x,y,width,height,step){
+    const p=new Path2D();
+    for(let i=x;i<=x+width;i+=step){
+      p.moveTo(i,y);p.lineTo(i,y+height);
+      for(let j=y;j<y+height;j+=step){
+        p.moveTo(i,j);p.lineTo(i+step,j+step);
+      }
+    }
+    for(let j=y;j<=y+height;j+=step){p.moveTo(x,j);p.lineTo(x+width,j)}
+    stroke(p,mesh,.65);
+  }
+  function stress(x,y,r){
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    const stops=[[0,"#ef2729"],[.12,"#fc5d43"],[.27,"#95cfff"],[.51,"#1766eb"],[1,"#1463ed00"]];
+    stops.forEach(([n,col])=>g.addColorStop(n,col));
+    c.save();c.globalAlpha=Math.min(1,2*f);fill(disc(x,y,r),g);c.restore();
+  }
+  // Four mounting holes, cut through both faces of the plate.
+  c.save();c.transform(.75,-.40,0,1,43,131);
+  const plate=new Path2D();plate.roundRect(0,0,226,275,27);
+  const holes=[[35,39],[191,39],[35,236],[191,236]];
+  for(const [x,y] of holes)plate.addPath(disc(x,y,17));
+  const metal=gradient(0,-18,0,280,"#f8fbff","#a7bacf","#859bb8","#c4d1e1","#6a829f");
+  for(let k=18;k>=1;k--){
+    c.save();c.translate(-k,-k*.61);fill(plate,metal);if(k===18)stroke(plate);c.restore();
+  }
+  fill(plate,gradient(0,0,185,250,"#fff","#dbe6f5","#96b5de","#e6effa"));
+  c.save();c.clip(plate,"evenodd");stress(117,74,75+68*f);grid(0,0,240,288,12);c.restore();
+  stroke(plate);for(const [x,y] of holes){
+    c.save();c.clip(disc(x,y,17));
+    fill(disc(x,y,17),gradient(x,y-17,x,y+17,"#243246","#788da7","#bdcfe2"));
+    fill(disc(x-18,y-11,17),dark?"#0e1118":"white");c.restore();
+    stroke(disc(x,y,19),"#fff",1.4);
+  }
+  c.restore();
+
+  // Near side in sheared local coordinates. The same upper profile is swept
+  // toward the far side to keep the root radius and tip silhouette continuous.
+  c.save();c.transform(1,.2,0,1,109,229);
+  const face=new Path2D();
+  face.moveTo(0,-93);face.bezierCurveTo(0,-46,33,-37,82,-36);
+  face.lineTo(430,-30);face.bezierCurveTo(463,-30,463,-52,502,-52);
+  face.arc(502,0,52,-Math.PI/2,Math.PI/2);
+  face.bezierCurveTo(463,52,463,30,430,30);face.lineTo(82,36);
+  face.bezierCurveTo(33,37,0,46,0,93);face.closePath();
+  face.addPath(disc(502,0,29));
+  const dx=36,dy=-26;
+  for(let i=100;i>=1;i--){
+    c.save();c.translate(i*dx/100,i*dy/100);
+    fill(face,gradient(0,-90,0,66,"#b1c2d9","#f2f8ff","#d7e8fb","#a1b4ca","#7288a5","#43536b"));
+    if(i===100)stroke(face);c.restore();
+  }
+  // Sweep mesh along the visible upper edge, including the circular boss.
+  const pts=[];
+  function cubic(a,b,d,e){
+    for(let k=0;k<8;k++){
+      const t=k/8,s=1-t;
+      pts.push([0,1].map(j=>s*s*s*a[j]+3*s*s*t*b[j]+3*s*t*t*d[j]+t*t*t*e[j]));
+    }
+  }
+  cubic([0,-93],[0,-46],[33,-37],[82,-36]);
+  for(let i=0;i<29;i++)pts.push([82+12*i,-36+6*i/29]);
+  cubic([430,-30],[463,-30],[463,-52],[502,-52]);
+  for(let i=0;i<=13;i++){
+    const a=-Math.PI/2+i*(Math.PI/2+Math.atan2(dx,-dy))/13;
+    pts.push([502+52*Math.cos(a),52*Math.sin(a)]);
+  }
+  const surface=new Path2D();
+  pts.forEach(([x,y])=>surface.lineTo(x,y));
+  pts.slice().reverse().forEach(([x,y])=>surface.lineTo(x+dx,y+dy));surface.closePath();
+  fill(surface,gradient(0,-86,0,-13,"#aac5e8","#eff6ff","#adc8ec","#7795b8"));
+  c.save();c.clip(surface);
+  c.globalAlpha=.87*f;
+  fill(surface,gradient(0,0,460,0,"#0059e9","#2586f4","#3482ec00"));
+  c.globalAlpha=1;
+  c.save();c.translate(47,-69);c.scale(1.19,.78);stress(0,0,62+64*f);c.restore();
+  for(let k=0;k<=6;k++){
+    const p=new Path2D();
+    for(const [x,y] of pts)p.lineTo(x+dx*k/6,y+dy*k/6);
+    stroke(p,mesh,.58);
+  }
+  for(const [x,y] of pts)line(x,y,x+dx,y+dy,mesh,.6);
+  c.restore();stroke(surface,edge,.8);
+  fill(face,gradient(0,-45,0,62,"#e2eefb","#9fb8d8","#c9d9ec","#809cbb"));
+  c.save();c.clip(face,"evenodd");c.globalAlpha=Math.min(1,1.65*f);
+  fill(face,gradient(0,0,490,0,"#064ccf","#1678ec","#5da3ed77","#c0daff00"));
+  c.globalAlpha=1;
+  fill(face,gradient(0,-38,0,39,"#ffffff66","#ffffff00","#00236634"));
+  grid(0,-96,564,192,12);c.restore();
+  stroke(face);stroke(disc(502,0,32),"#eff6ff",1.5);
+  c.save();c.clip(disc(502,0,29));
+  fill(disc(502,0,29),gradient(488,-25,513,29,"#1f334d","#566c8a","#bbcde1"));
+  fill(disc(502+dx,dy,29),dark?"#0e1118":"white");c.restore();
+  stroke(disc(502,0,29),edge,1.1);
+  c.restore();
+
+  // Leader anchors on the inner radius. Hide the load arrow at zero.
+  const point=new Path2D("M146 175 L274 62 H318");
+  stroke(point,ink,1.35);fill(disc(146,175,3),ink);
+  c.fillStyle=ink;c.font='500 21px Arial';c.fillText(f?"Stress concentration":"Root fillet",329,69);
+  if(f){
+    const y=236-50-80*f;
+    line(631,y,631,249,blue,4);
+    fill(new Path2D("M621 240 L631 264 L641 240 L631 244 Z"),blue);
+    c.fillStyle=blue;c.font='italic bold 31px Georgia';c.fillText("F",621,y-14);
+  }
+}
+document.querySelector("#load").addEventListener("input",drawBracket);
+drawBracket();
+
+;(()=>{
+const nodes=[...$('orbit').querySelectorAll('button')];
+const topics=[
+['Mechanics × Field data','From road to shaker table','How do I recreate years of road vibration in the lab? I start with field accelerometer data, build shaker profiles and compare the measured response with finite element predictions.','vibration','Random vibration testing','bend-test','Instrumentation',1],
+['Reliability × Mechanics','What does a pass prove?','From consumer electronics to outdoor EV chargers, I start with what might fail in service. That shapes the stress, sample size and decision a test can support.','qualification','Hardware qualification','field-data','Field analytics',0],
+['Computing × Workbench','Inside a basic computer','I built APU1 to learn how processors work and what an operating system does. Follow one keystroke through my Apple-1 emulator.','apu1','Trace a keystroke','bench','Workbench',4],
+['AI × Reliability','What happens after repair?','I’m building an AI agent to help engineers assess, measure, improve and document reliability programs for repairable systems, from field performance to reliability growth.','ai-reliability','Reliability engineering agent','field-data','Python analytics',1],
+['Workbench × Mechanics','Coffee and control loops','I wanted more control over the flavor in my cup. Adding a PID controller to my Gaggia Classic gave me a way to experiment with temperature.','bench','Try the controls','apu1','Explore APU1',0],
+['Beyond engineering × Workbench','Breakfast in Bengaluru style','Give me fresh dose batter, friends around the table and strong coffee. Away from the kitchen, there’s my guitar, a good book or a trail in the Pacific Northwest.','life','Outside work','about','My story',4]];
+let active=0;
+function wire(){
+ const box=$('orbit').getBoundingClientRect();if(!box.width)return;
+ const x=box.width/2,y=box.height/2,phone=matchMedia('(max-width:760px)').matches;
+ $('paths').innerHTML=[.41,.68,.94].map(r=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+x*r*.89+'" ry="'+y*r+'"/>').join('')+
+ nodes.map((b,i)=>{let r=b.getBoundingClientRect(),a=r.left-box.left+r.width/2,c=r.top-box.top+r.height/2;
+ const via=phone&&i<2?' L'+x+' '+c:'';
+ return '<path class="'+(active===i?'hot':topics[active][7]===i?'linked':'')+'" d="M'+x+' '+(phone?y*1.12:y)+via+' L'+a+' '+c+'"/>'}).join('');
+}
+function select(i){
+ active=i;nodes.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('related',j===topics[i][7])});
+ const [pair,title,note,a,label,b,second]=topics[i];
+ $('pair').textContent=pair;$('topic').textContent=title;$('note').textContent=note;
+ $('jump').innerHTML='<a href="#'+a+'">'+label+' →</a><a href="#'+b+'">'+second+' →</a>';wire()
+}
+nodes.forEach((b,i)=>{b.onclick=()=>select(i);b.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let n=(i+(/Down|Right/.test(e.key)?1:5))%6;nodes[n].focus();select(n)}}});
+select(0);new ResizeObserver(wire).observe($('orbit'));
+slider('temp',t=>{$('degrees').textContent=t+' °C';$('error').textContent='Error = '+t+' − 92 = '+(t>92?'+':'')+(t-92)+' °C'});
+const tabs=document.querySelectorAll('.switch button');
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(t=>{t.setAttribute('aria-pressed',b===t);$(t.getAttribute('aria-controls')).hidden=b!==t});drawBracket()});
+function menu(open){$('menu').setAttribute('aria-expanded',open);$('links').classList.toggle('show',open)}
+$('menu').onclick=()=>menu(!$('links').classList.contains('show'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('links').classList.contains('show')){menu(false);$('menu').focus()}});
+const studies=[...document.querySelectorAll('.study')],title=document.title;
+function route(){
+ const target=$(location.hash.slice(1))||$('top'),study=studies.includes(target);
+ $('home').hidden=study;studies.forEach(s=>s.hidden=s!==target);
+ document.title=study?target.querySelector('h1').innerText+' · Manjunath Srinivasa':title;
+ if(!study)wire();
+ const dest=study?target.querySelector('h1'):target;
+ if(location.hash){dest.tabIndex=-1;dest.focus({preventScroll:true})}
+ if(study||target===$('top'))window.scrollTo(0,0);else target.scrollIntoView();
+}
+window.addEventListener('hashchange',route);route()
+})();
+</script></body></html>
