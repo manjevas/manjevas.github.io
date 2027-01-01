@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a passing test prove? | Manjunath Srinivasa</title>
+<meta name="description" content="Turning repeated use into a test and deciding what a pass means.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=studies-1">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+
+<script defer src="site.js?v=studies-1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a href="./" aria-label="Manjunath Srinivasa home"><img src="mark.svg" width="64" height="40" alt=""></a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
+<button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button>
+</div></header>
+<main class="wrap study" id="main">
+<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 02 / 05</span></div>
+<section class="opening"><div><div class="label">Physics of failure</div>
+<h1>What does a passing test prove?</h1>
+<h2>Synopsis</h2><p>I led durability qualification for hardware that people use repeatedly. My role was to connect a physical mechanism, a test plan and the decision the team needed to make.</p></div>
+<figure><div class="art qualification"><img src="photos/campus.jpg" alt="Manjunath in a yellow shirt beside the four-color Microsoft sign" loading="eager"></div><figcaption>On campus in 2022, the year I moved into consumer hardware reliability.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>Counting cycles is straightforward. Choosing what to count is harder. A part can complete every cycle and still lose the function that matters to the person using it.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I worked with design and test engineers to identify what might degrade and how we would detect it. We selected stresses, sample sizes and acceptance criteria. I also used observations from returned hardware to guide reproduction tests and check corrective changes.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>The work gave the team a test plan tied to observable failure modes. I followed issues through reproduction and verification, then helped engineers explain what the resulting evidence covered.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>A zero-failure result is easy to overread. Running more cycles on one unit can reveal wear, but it does not tell us how much variation exists across units. The calculation below isolates the sample-size question.</p><aside class="calc"><div class="label">Illustration · Zero failures</div>
+<div class="control"><label for="units">Units tested</label><input type="range" id="units" min="5" max="150" value="30"><output for="units" id="count">30</output></div>
+<p>Lower reliability bound <b id="bound" aria-live="polite">90.5%</b></p>
+<small>One-sided 95% exact binomial bound, 0.05<sup>1/n</sup>. Assumes independent, representative units tested to the same duration under the same conditions.</small></aside></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>When I present a pass, I state the function checked, the duration covered and the uncertainty that remains. Those limits matter as much as the verdict.</p></div></section>
+</div>
+<div class="study-nav"><a href="./#work">← All projects</a><a class="forward" href="field-data.html">Next · Field reliability analytics →</a></div>
+</main>
+<footer class="wrap">Manjunath Srinivasa<a href="#top">Back to top ↑</a></footer>
+</body></html>

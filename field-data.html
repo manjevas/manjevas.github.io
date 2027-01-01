@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Putting failures on the same clock | Manjunath Srinivasa</title>
+<meta name="description" content="Making a fair comparison between groups of different ages.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=studies-1">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+
+<script defer src="site.js?v=studies-1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a href="./" aria-label="Manjunath Srinivasa home"><img src="mark.svg" width="64" height="40" alt=""></a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
+<button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button>
+</div></header>
+<main class="wrap study" id="main">
+<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 03 / 05</span></div>
+<section class="opening"><div><div class="label">SQL · Python · Life data</div>
+<h1>Putting failures on the same clock</h1>
+<h2>Synopsis</h2><p>I built reliability dashboards that let engineers compare groups of hardware with different amounts of time in service. The hardest part was deciding when the clock started and stopped for each unit.</p></div>
+<figure><div class="art field-data"><svg viewBox="0 0 400 230" role="img" aria-label="Illustrative lifetimes. A, C and E fail at four, eight and six months. B, D and F last at least twelve, ten and twelve months." font-family="monospace" font-size="13" fill="var(--ink)"><path d="M54 26V182" stroke="var(--line)"/><text x="54" y="201" text-anchor="middle">0</text><path d="M129 26V182" stroke="var(--line)"/><text x="129" y="201" text-anchor="middle">3</text><path d="M204 26V182" stroke="var(--line)"/><text x="204" y="201" text-anchor="middle">6</text><path d="M279 26V182" stroke="var(--line)"/><text x="279" y="201" text-anchor="middle">9</text><path d="M354 26V182" stroke="var(--line)"/><text x="354" y="201" text-anchor="middle">12</text><text x="24" y="48">A</text><path d="M54 44H154" stroke="var(--blue)" stroke-width="3"/><circle cx="154" cy="44" r="5" fill="var(--red)"/><text x="24" y="72">B</text><path d="M54 68H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 62v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="96">C</text><path d="M54 92H254" stroke="var(--blue)" stroke-width="3"/><circle cx="254" cy="92" r="5" fill="var(--red)"/><text x="24" y="120">D</text><path d="M54 116H304" stroke="var(--blue)" stroke-width="3"/><path d="M304 110v12" stroke="var(--blue)" stroke-width="3"/><text x="24" y="144">E</text><path d="M54 140H204" stroke="var(--blue)" stroke-width="3"/><circle cx="204" cy="140" r="5" fill="var(--red)"/><text x="24" y="168">F</text><path d="M54 164H354" stroke="var(--blue)" stroke-width="3"/><path d="M354 158v12" stroke="var(--blue)" stroke-width="3"/><text x="204" y="222" text-anchor="middle">Months in service</text></svg></div><figcaption>Illustrative service histories. Dots mark failures. Ticks mark the end of observation for units still running.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>A newly installed group can look better simply because it has had less time to fail. I wanted to separate that timing effect from differences worth investigating.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I used SQL to organize service records by unit and Python to analyze lifetimes and plot trends. I used Weibull analysis to study how failure probability changed with age. Units still working at the observation cutoff contributed their known time in service.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>The team gained a repeatable view of field performance. I automated recurring analysis and reporting so colleagues could update comparisons as observations accumulated.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>In the example above, the three units that failed account for 18 months of service. The three still running add another 34. Leaving them out would erase nearly two thirds of the time we observed. I count all 52 unit-months when calculating the overall failure rate and keep the individual histories to study how risk changes with age.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>Before interpreting a trend, I ask how long each group was observed and which units are still running. Throwing out those units would discard much of the evidence we have about durability.</p></div></section>
+</div>
+<div class="study-nav"><a href="./#work">← All projects</a><a class="forward" href="apu1.html">Next · APU1, an Apple-1 emulator →</a></div>
+</main>
+<footer class="wrap">Manjunath Srinivasa<a href="#top">Back to top ↑</a></footer>
+</body></html>

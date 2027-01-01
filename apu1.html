@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does a keystroke go? | Manjunath Srinivasa</title>
+<meta name="description" content="Following a keystroke from a modern keyboard into an emulated 6502 system.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=studies-1">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+
+<script defer src="site.js?v=studies-1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a href="./" aria-label="Manjunath Srinivasa home"><img src="mark.svg" width="64" height="40" alt=""></a>
+<nav aria-label="Main"><a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
+<button class="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="moon" d="M21 15A9.5 9.5 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg></button>
+</div></header>
+<main class="wrap study" id="main">
+<div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 04 / 05</span></div>
+<section class="opening"><div><div class="label">Personal project · C</div>
+<h1>Where does a keystroke go?</h1>
+<h2>Synopsis</h2><p>I’d used computers for years without being able to explain the whole trip from a key press to a character on screen. I wrote APU1, a simplified Apple-1 emulator, to follow that trip in C.</p></div>
+<figure><div class="art apu1"><div class="trace"><label for="letter">Choose a lowercase key</label>
+<select id="letter"><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option><option>k</option><option>l</option><option>m</option><option>n</option><option>o</option><option>p</option><option>q</option><option>r</option><option>s</option><option>t</option><option>u</option><option>v</option><option>w</option><option>x</option><option>y</option><option>z</option></select>
+<output id="registers" for="letter">a  0x61 → A  0x41 → KBD  0xC1</output>
+<small>KBDCR &nbsp; 0xA7 → 0x27 on read</small></div></div><figcaption>This interactive example traces a letter through APU1’s keyboard logic without running the full emulator.</figcaption></figure>
+</section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>I wanted to get comfortable with C again and understand how machine instructions interact with hardware. A small computer gave me a chance to follow events across the keyboard, processor, memory and display.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p>I separated the processor from the code that routes memory accesses. The keyboard handler receives SDL events and writes a character and a status byte. A processor read of the keyboard register changes that status. A separate display routine checks for output.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>The project brings the CPU, memory bus, keyboard and display together in one C program. The keyboard trace above follows the implemented logic for letters. APU1 is still a work in progress, with symbol handling and tape support among the open items.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Typing a lowercase a is a good test. Its code starts at 0x61. My handler converts it to uppercase A, or 0x41, then sets the high bit, giving 0xC1. Reading the keyboard also changes its control byte from 0xA7 to 0x27. A plain array lookup would miss that side effect.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>The most useful lesson was that reading a device can change what happens on the next read. That detail made the difference between understanding a memory map and understanding the machine.</p><div class="links"><a href="https://github.com/manjevas/apu1">APU1 source ↗</a><a href="https://github.com/manjevas/six502">six502 source ↗</a></div></div></section>
+</div>
+<div class="study-nav"><a href="./#work">← All projects</a><a class="forward" href="ai-reliability.html">Next · AI for reliability →</a></div>
+</main>
+<footer class="wrap">Manjunath Srinivasa<a href="#top">Back to top ↑</a></footer>
+</body></html>
