@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Building AI tools for reliability analysis | Manjunath Srinivasa</title>
-<meta name="description" content="Helping engineers turn plausible explanations into questions they can test.">
+<title>An AI agent for repairable systems | Manjunath Srinivasa</title>
+<meta name="description" content="Evaluating, measuring, improving and documenting reliability across the life of a repairable system.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=studies-2">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
@@ -20,16 +20,16 @@
 </div></header>
 <main class="wrap study" id="main">
 <div class="study-nav"><a href="./#work">← Selected work</a><span class="label">Case study 05 / 06</span></div>
-<section class="opening"><div><div class="label">Engineering tools · Mentoring</div>
-<h1>Building AI tools for reliability analysis</h1>
-<h2>Synopsis</h2><p>I developed and packaged AI-assisted engineering tools for stress estimation, circuit analysis and reliability requirements. My work included the analysis methods, regression testing and teaching other engineers how to evaluate the results.</p></div>
+<section class="opening"><div><div class="label">AI · Reliability growth</div>
+<h1>An AI agent for repairable systems</h1>
+<h2>Synopsis</h2><p>I built an AI agent to help engineers run a reliability program for repairable systems. It supports the work from an initial design assessment through field performance reviews, helping engineers measure reliability, identify improvements and document whether those changes worked.</p></div>
 <figure><div class="art ai-reliability"><img src="photos/seattle.jpg" alt="The glass and steel framework of the Spheres against the Seattle skyline" loading="eager"></div><figcaption>My view of the Spheres in downtown Seattle.</figcaption></figure>
 </section>
-<div class="essay"><section class="part"><h2>Purpose</h2><div><p>Engineers spend considerable time translating design documents into inputs for analysis. Automating that translation is useful only if a reviewer can catch a missing component, a questionable assumption or a result that falls outside the model’s scope.</p></div></section>
-<section class="part"><h2>Methods</h2><div><p>I built tools that translated schematic information into SPICE circuit models and compared estimated operating stresses with component ratings. For environmental analysis, I connected exposure data with acceleration models to help engineers examine the basis for a test requirement.</p><p>I built a regression suite to check behavior as the tools evolved. I also led hands-on learning sessions where engineers practiced reviewing assumptions and checking AI-generated answers against source material.</p></div></section>
-<section class="part"><h2>Results</h2><div><p>Teams beyond my own adopted the tools. Automation shortened board preparation work from days of manual effort to a much shorter review cycle. Engineers could spend more of that time assessing stress margins and investigating gaps in the analysis.</p></div></section>
-<section class="part"><h2>Discussion</h2><div><p>Consider a resistor with a known voltage across it. A voltage check alone can miss a power problem. For a constant voltage, dissipation is V²/R, so a reviewer also needs resistance, the appropriate power rating and the thermal conditions. A missing input should leave the check open.</p><p>That distinction matters when reporting coverage. A component with a computed voltage has only cleared one step toward a derating decision.</p></div></section>
-<section class="part"><h2>Conclusions</h2><div><p>I judge an engineering tool by the checks another engineer can reproduce. A useful result makes it easy to trace an input, challenge a calculation and see which questions remain unanswered.</p></div></section>
+<div class="essay"><section class="part"><h2>Purpose</h2><div><p>A repair puts a system back in service. It can fail again. An engineer needs to know which failures recur, how much use the equipment sees between events and whether a corrective action changes that pattern. I wanted the agent to connect those field questions to the decisions engineers make during development.</p></div></section>
+<section class="part"><h2>Methods</h2><div><p><b>Evaluate the design.</b> I built capabilities for assessing environmental stress, checking component derating and documenting the rationale behind test requirements. These give engineers a way to connect a potential failure mechanism with the conditions that could trigger it.</p><p><b>Measure field performance.</b> The agent helps engineers examine failure and repair histories alongside operating exposure. For a repairable system, the first failure is only one event in a longer history. Repeat events matter when estimating how often the equipment needs attention.</p><p><b>Assess reliability growth.</b> Engineers can use the agent to examine how the frequency of failures changes over time and after corrective actions. The comparison needs to account for changes in usage, equipment age and the mix of systems in service.</p><p><b>Document the program.</b> The agent helps capture the engineering rationale, assumptions and supporting analyses so the next review can revisit the original decision. I built regression tests to check the underlying tools as the agent evolved.</p></div></section>
+<section class="part"><h2>Results</h2><div><p>Other engineering teams adopted the agent. One measurable benefit came from automating board model preparation, which shortened the time needed for design analysis. The broader capability is the connection between the design review and the field evidence engineers use to reassess it.</p></div></section>
+<section class="part"><h2>Discussion</h2><div><p>Consider an illustrative case. Before a design change, a group of repairable units records six failures in 6,000 operating hours. Afterward it records four in 4,000 hours. The failure count fell, but both periods average one failure per thousand operating hours.</p><p>I would look at which failure modes recurred, whether the modified units saw comparable duty and how much uncertainty remains. A drop in raw counts alone gives me no basis to claim reliability growth.</p></div></section>
+<section class="part"><h2>Conclusions</h2><div><p>I want an engineer to be able to return to a design decision months later and ask what we expected to improve, how we measured it and what the field evidence now tells us. That is the thread I built the agent to follow.</p></div></section>
 </div>
 <div class="study-nav"><a href="./#work">← All projects</a><a class="forward" href="bend-test.html">Next · Bend test instrumentation →</a></div>
 </main>

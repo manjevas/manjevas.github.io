@@ -21,9 +21,11 @@ function slider(id,render){
   el.addEventListener("input",update);
   update();
 }
-slider("offset",n=>{
-  $("mm").textContent=n+" mm";
-  $("torque").textContent=(100*n/1000).toFixed(2)+" N·m";
+slider("share",n=>{
+  const share=n/100;
+  $("fraction").textContent=n+"%";
+  $("share").setAttribute("aria-valuetext",n+" percent near resonance");
+  $("response").textContent=Math.sqrt(9*share+(1-share)).toFixed(2)+" g";
 });
 slider("units",n=>{
   $("count").textContent=n;
