@@ -42,25 +42,25 @@ for(const [x,y] of [[200,38],[106,103],[294,103],[59,176],[153,176],[247,176],[3
 }
 illustration("tree",tree);
 const stories={
-  rig:["Applied mechanics · Model validation","What if the test disagrees with the model?",
-    "I’ve designed test fixtures and used strain gauges and modal tests to check finite element models. The interesting part is often the mismatch between a prediction and a measurement.",
-    "Take the bracket on this page as an example. A model might assume a perfectly rigid support. On a bench, the fixture can flex too. That extra motion can shift the frequency at which the assembly resonates.",
-    "I’d measure motion at the support as well as at the tip. That gives me a way to check the boundary condition before I change the material properties in the model."],
-  reliability:["Physics of failure · Test design","What would change the diagnosis?",
-    "I work with design and test engineers to identify ways hardware might fail and choose tests that distinguish between them.",
-    "Imagine a spring that no longer delivers the expected force. It might have taken a permanent set, or it might be installed at the wrong height. A single force reading leaves both explanations open.",
-    "I’d compare its unloaded length with a reference spring, measure the installed height and plot force against deflection. Each measurement tests a different part of the explanation."],
-  analytics:["Scripting · Data analytics","When do equal failure counts mean different things?",
-    "I use SQL to organize observations and Python to automate calculations and plots. Before comparing two groups, I check how long each was in use.",
-    "Here’s a fictional example. Two groups of pumps each have three failures. One group ran for 1,000 pump-hours in total, the other for 3,000. Their observed rates are three failures per 1,000 pump-hours for the first group and one per 1,000 for the second.",
-    "With so few events, I’d look at uncertainty and operating conditions before concluding that one design is more reliable."],
+  rig:["Applied mechanics · Test engineering","Building the test bench and checking the model",
+    "I led the design and commissioning of a rig for static push and pull tests. That meant translating a load requirement into hardware that could hold the part and apply force in the intended direction.",
+    "In my vibration work, I used modal testing to check how a structure moved and strain gauges to measure local deformation. Those measurements answered different questions about the same finite element model.",
+    "I brought comparisons between the simulation and the bench into design reviews so the team could see where the model agreed with the hardware and where it needed more work."],
+  reliability:["Physics of failure · Qualification","From durability risks to design decisions",
+    "I led qualification work for hardware that sees repeated mechanical use. My job was to identify how a component could degrade and decide what test would expose that mechanism.",
+    "I worked with design and test engineers to choose stresses, sample sizes and acceptance criteria. When failures surfaced in service, I helped reproduce them and verify corrective changes.",
+    "I also coached engineers on how to explain what a passing test establishes and what uncertainty remains."],
+  analytics:["Scripting · Data analytics","Making field data comparable",
+    "I built dashboards for engineers who needed to compare reliability across groups of hardware. I used SQL to organize service records and Python to analyze time in service and plot failure trends.",
+    "A newer group has had less time to accumulate failures. I used life data analysis to put the observations in context and made the assumptions behind the comparison explicit.",
+    "I also used Python and PowerShell to automate recurring analysis and reporting, making it easier for colleagues to repeat the work as new observations arrived."],
   apu:["Personal project · C","Inside an Apple-1 emulator",
     "After years of using computers I wanted to understand what happens between an instruction in memory and a character on the screen. I used that curiosity to relearn C and explore machine code.",
     "APU1 is my simplified Apple-1 emulator for Unix-like systems. It’s a work in progress. I’ve also explored the MOS 6502 processor in a separate CPU emulator called six502."],
-  ai:["AI · Engineering judgment","How do I check an AI-generated hypothesis?",
-    "I build tools that help engineers organize possible failure causes and identify the evidence needed to evaluate them.",
-    "Suppose a desk fan stops turning. An AI assistant might suggest a loss of power, a jammed rotor or a failed motor. That list only becomes useful when each idea comes with an observation that could rule it out.",
-    "I ask which assumptions the suggestions share, what the list misses and which observation would narrow the search. I keep proposed explanations separate from confirmed findings."]};
+  ai:["Engineering tools · AI","Teaching engineers to challenge an AI answer",
+    "I built AI-assisted tools for reliability analysis and taught colleagues how to use them. A recurring question was how to distinguish a plausible explanation from a finding we could defend.",
+    "For example, when reviewing a proposed failure mechanism, I ask what physical evidence it predicts and what other mechanism could produce the same symptom.",
+    "That gives the engineer a concrete next step. Choose a measurement that separates the two explanations, then compare the result with the prediction." ]};
 const modal=document.querySelector("dialog");
 document.querySelectorAll("[data-story]").forEach(b=>{
   b.setAttribute("aria-haspopup","dialog");

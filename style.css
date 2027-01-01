@@ -84,3 +84,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:540px){nav{gap:13px;font-size:13px}nav a[href="#about"]{display:none}.mode{padding:0;border:0;margin-left:13px}h3{font-size:19px}time{font-size:11px;letter-spacing:0}.bar img{width:39px}.heading h2{font-size:31px}}
 @media(max-width:365px){.bar img{width:32px}nav{gap:10px;font-size:12px}.heading .label{display:none}.control{font-size:14px}.actions{gap:15px}h1{font-size:13.5vw}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.art svg{transition:none}}
+
+.jobs article{gap:8px}
+.jobs article+article{margin-top:30px;padding-top:30px}
+.jobs article p:first-of-type{color:var(--blue);font-weight:600}
+.jobs .impact{color:var(--ink);font-size:17px;line-height:1.55;max-width:68ch}
