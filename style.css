@@ -159,7 +159,12 @@ header,footer,.study-nav,.control,.skip{display:none}
 }
 
 .part p+p{margin-top:1em}
-#recognition p{margin-top:10px;color:var(--muted)}
+.honor-groups{display:grid;grid-template-columns:42% 1fr;gap:4%;margin-top:30px}
+.honor-groups h3{margin-bottom:20px}
+.distinction h4{margin:6px 0;font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.distinction p{font-size:17px;line-height:1.5;max-width:60ch}
+.distinction+.distinction{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:760px){.honor-groups{grid-template-columns:1fr;gap:32px}}
 .awards{display:flex;gap:clamp(16px,3vw,42px)}
 .awards img{display:block;height:clamp(185px,23vw,276px);width:auto;border-radius:5px}
 .awards figcaption{margin-top:12px;color:var(--blue);font-weight:600;font-size:15px}
